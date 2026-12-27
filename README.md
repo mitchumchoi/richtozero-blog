@@ -1,0 +1,177 @@
+# 리치 투 제로 (Rich to Zero) — 찰리의 개인 블로그
+
+> 돈 버는 엔진은 현실적으로, 삶의 선택지는 낭만적으로.
+
+30대 직장인 **찰리**의 통합 콘텐츠 브랜드 《리치 투 제로(Rich to Zero, 리투제)》 개인 블로그입니다. Astro + MDX 기반의 정적 사이트로, `돈과 자산 설계`와 `행복 연구와 여행` 두 카테고리의 글을 쌓습니다.
+
+## 기술 스택
+
+- [Astro 7](https://astro.build/) (정적 빌드)
+- `@astrojs/mdx` — MDX 글과 인터랙티브 컴포넌트
+- `@astrojs/sitemap` — `sitemap-index.xml` 자동 생성
+- `@astrojs/rss` — `/rss.xml` 피드
+- Pretendard 웹폰트 (jsDelivr CDN)
+- CSS 변수 기반 라이트/다크 테마, 별도 UI 프레임워크 없음
+
+## 로컬 실행
+
+Node.js 22.12 이상(개발 당시 v26.15.1 LTS에서 검증)이 필요합니다.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # dist/ 정적 빌드
+npm run preview   # 빌드 결과 미리보기
+```
+
+## 폴더 구조
+
+```
+.
+├── astro.config.mjs              # site / base 환경변수, MDX·sitemap 통합
+├── public/
+│   ├── favicon.svg
+│   └── images/                   # 브랜드 이미지 4종
+├── src/
+│   ├── components/
+│   │   ├── Callout.astro         # MDX용 강조 박스
+│   │   ├── CoveredCallHedgeCalculator.astro  # 글 2호 인터랙티브 위젯
+│   │   ├── FilterBar.astro       # 카테고리 필터
+│   │   ├── Footer.astro
+│   │   ├── Header.astro          # 브랜드·카테고리·다크모드 토글
+│   │   ├── Newsletter.astro      # 뉴스레터 구독 폼 자리
+│   │   ├── PostCard.astro
+│   │   └── Stats.astro           # 숫자 카드 묶음
+│   ├── content.config.ts         # posts 컬렉션 스키마
+│   ├── content/posts/            # MDX 글
+│   │   ├── 01-why-rich-to-zero.mdx
+│   │   ├── 02-mortgage-covered-call-hedge.mdx
+│   │   └── 03-jangheung-chamsutgama-guide.mdx
+│   ├── layouts/BaseLayout.astro  # SEO, 테마 초기화, 헤더/푸터
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── about.astro
+│   │   ├── category/[category].astro
+│   │   ├── posts/[...slug].astro
+│   │   ├── rss.xml.js
+│   │   └── robots.txt.ts
+│   ├── styles/global.css
+│   └── utils/site.ts             # 브랜드·카테고리·base 경로·날짜 유틸
+├── scripts/verify_playwright.py  # 로컬 Playwright 검증 스크립트
+└── deploy/github-pages/deploy.workflow.yml  # GitHub Pages 배포 워크플로 원본(아래 'GitHub Pages 미리보기' 참고)
+```
+
+## 새 글 쓰기
+
+`src/content/posts/`에 `.mdx` 파일을 추가하면 됩니다. 파일명이 URL slug가 됩니다. (예: `04-my-post.mdx` → `/posts/04-my-post/`)
+
+```mdx
+---
+title: "글 제목"
+description: "목록과 검색 결과에 보여 줄 한두 문장 요약"
+pubDate: 2026-12-28
+category: asset            # asset | happiness
+tags: ["태그1", "태그2"]
+heroImage: "/images/richie-moneyplant.png"
+heroAlt: "대표 이미지 대체 텍스트"
+featured: false            # true면 홈의 대표 글로 크게 노출
+---
+
+본문...
+```
+
+### 카테고리
+
+| 키 | 이름 | 설명 |
+|---|---|---|
+| `asset` | 돈과 자산 설계 | 연금, ISA, 세금, 배당, 대출 등 현실적인 자산 설계 |
+| `happiness` | 행복 연구와 여행 | 아내와의 여행, 동네의 좋은 곳, 오늘의 행복 |
+
+### MDX 컴포넌트
+
+```mdx
+import Callout from '../../components/Callout.astro';
+import Stats from '../../components/Stats.astro';
+import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalculator.astro';
+
+<Stats items={[
+  { value: '18.4만 원', label: '월 원리금 인상분', note: '참고 메모' }
+]} />
+
+<Callout tone="warm" label="제목">   {/* tone: warm | sage | note */}
+- 목록 항목
+</Callout>
+
+<CoveredCallHedgeCalculator />
+```
+
+### `<CoveredCallHedgeCalculator />` 위젯
+
+글 2호 중간에 들어간 인터랙티브 계산기입니다.
+
+- 입력: 월 대출 인상분, 목표 월 현금흐름, 예상 연 분배율(%), 비과세율(%)
+- 고정 가정: 과세 분배금 세율 15.4%(배당소득세 14% + 지방소득세 1.4%)
+- 출력: 필요 투자 원금, 세전/세후 월 분배금, 연 예상 세금, 실효세율, 대출 인상분 커버율, 월 50만 원 참고 원금
+- 슬라이더 대신 숫자 입력으로도 조절할 수 있고, `대출 인상분 적용`·`월 50만 원` 프리셋과 초기값 복원 버튼이 있습니다.
+- 별도 프레임워크 없이 Astro 컴포넌트 내부 클라이언트 스크립트로 동작합니다.
+
+## 이미지
+
+`public/images/`의 네 이미지는 `href('/images/...')` 헬퍼로 불러옵니다. GitHub Pages 하위 경로에서도 자동으로 base가 붙습니다.
+
+| 파일 | 용도 |
+|---|---|
+| `avatar-charlie.png` | 헤더·푸터·About 프로필 아바타 |
+| `banner-greenhouse.png` | 홈 히어로 배너, 글 2호 대표 이미지 |
+| `richie-moneyplant.png` | 돈과 자산 설계 대표 삽화, 글 1호 대표 이미지 |
+| `richie-umbrella.png` | 행복 연구와 여행·About 삽화, 글 3호 대표 이미지 |
+
+## 배포
+
+`astro.config.mjs`는 환경변수 두 개를 읽습니다.
+
+- `SITE`: 사이트 도메인 (기본값 `https://richtozero.vercel.app`)
+- `BASE_PATH`: 하위 경로 배포용 base (기본값 `/`)
+
+### Vercel (추후 연결)
+
+저장소 루트를 그대로 Vercel에 연결하면 환경변수 없이 루트 도메인 기준으로 빌드됩니다.
+
+- Framework Preset: Astro
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+### GitHub Pages 미리보기
+
+GitHub Pages 배포 워크플로 원본은 `deploy/github-pages/deploy.workflow.yml`에 있습니다.
+(작업 환경의 GitHub App 토큰에 `workflows` 쓰기 권한이 없어 `.github/workflows/deploy.yml` 경로로는 push할 수 없어서, 원본 파일만 이 위치에 둡니다.)
+
+활성화는 GitHub 웹에서 한 번만 하면 됩니다.
+
+1. 저장소의 `.github/workflows/deploy.yml` 파일로 `deploy/github-pages/deploy.workflow.yml` 내용을 그대로 붙여넣어 커밋
+   (Add file → Create new file → 파일 이름 `.github/workflows/deploy.yml`)
+2. Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택
+3. 이후 `main`에 push할 때마다 자동으로 빌드·배포됩니다. 활성화 후에는 `deploy/github-pages/` 폴더는 지워도 됩니다.
+
+- `SITE=https://mitchumchoi.github.io`
+- `BASE_PATH=/richtozero-blog`
+- 결과 URL: <https://mitchumchoi.github.io/richtozero-blog/>
+
+## Playwright 검증
+
+```bash
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4321 &
+python3 scripts/verify_playwright.py
+```
+
+스크린샷과 `verification-results.json`이 `screenshots/`에 저장됩니다(`.gitignore`에 포함되어 저장소에는 올라가지 않음).
+
+검증 항목: 홈 데스크톱(1280px)·모바일(375px), 카테고리, About, 글 상세 3편, 계산기 초기값·목표 50만 원·프리셋·복원 동작, 다크모드 토글 및 페이지 이동 후 유지, 콘솔·페이지·네트워크 오류, 가로 넘침.
+
+## 글쓰기 원칙
+
+- 담백한 `-다` 평어체를 기본으로 하고, 행복·여행 글은 따뜻한 톤을 허용합니다.
+- 가운뎃점(`·`)은 남발하지 않고 쉼표로 풀어 씁니다.
+- 숫자는 실제 계좌·공식 자료에서 확인한 것만 적고, 투자 글 끝에는 권유가 아님을 밝힙니다.
+- 개인 식별 정보(회사명, 아파트명 등)는 공개 글에 직접 쓰지 않습니다.

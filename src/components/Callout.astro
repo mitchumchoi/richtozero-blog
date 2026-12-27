@@ -1,0 +1,15 @@
+---
+interface Props {
+  tone?: 'warm' | 'sage' | 'note';
+  label?: string;
+}
+
+const { tone = 'note', label } = Astro.props;
+---
+
+<aside class:list={['callout', `callout--${tone}`]} aria-label={label ?? '참고'}>
+  {label && <p class="callout-label">{label}</p>}
+  <div class="callout-body">
+    <slot />
+  </div>
+</aside>

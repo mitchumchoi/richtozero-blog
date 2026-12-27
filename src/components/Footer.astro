@@ -1,0 +1,64 @@
+---
+import Newsletter from './Newsletter.astro';
+import { BRAND, href } from '../utils/site';
+---
+
+<footer class="site-footer">
+  <div class="footer-shell">
+    <Newsletter />
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img
+          class="footer-avatar"
+          src={href('/images/avatar-charlie.png')}
+          alt=""
+          width="54"
+          height="54"
+          loading="lazy"
+        />
+        <div>
+          <p class="footer-brand-name">찰리 <span aria-hidden="true">|</span> 리치 투 제로</p>
+          <p class="footer-brand-en">Rich to Zero</p>
+          <p class="footer-brand-desc">
+            돈 버는 엔진은 현실적으로, 삶의 선택지는 낭만적으로. 30대 직장인 부부의 현실적인
+            선택지 설계 기록입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <div class="footer-col">
+          <h3>둘러보기</h3>
+          <ul>
+            <li><a href={href('/')}>전체 글</a></li>
+            <li><a href={href('/category/asset/')}>돈과 자산 설계</a></li>
+            <li><a href={href('/category/happiness/')}>행복 연구와 여행</a></li>
+            <li><a href={href('/about/')}>About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Threads</h3>
+          <ul>
+            <li>
+              <a href={BRAND.threadsArthur} target="_blank" rel="noopener noreferrer">
+                @arthur.aha <span class="footer-tag">돈 버는 엔진</span>
+              </a>
+            </li>
+            <li>
+              <a href={BRAND.threadsCloud} target="_blank" rel="noopener noreferrer">
+                @cloudhappinesslab <span class="footer-tag">삶의 선택지</span>
+              </a>
+            </li>
+            <li><a href={href('/rss.xml')}>RSS로 구독하기</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Rich to Zero. 찰리의 돈과 삶 설계 노트.</p>
+      <p>이 블로그의 글은 개인적인 공부와 기록이며, 특정 상품의 투자 권유가 아닙니다.</p>
+    </div>
+  </div>
+</footer>

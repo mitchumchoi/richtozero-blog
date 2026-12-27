@@ -1,0 +1,50 @@
+<section class="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-copy">
+    <span class="newsletter-kicker">Letter · 뉴스레터</span>
+    <h2 class="newsletter-title" id="newsletter-title">길게 쓰는 글만, 가끔 한 통.</h2>
+    <p class="newsletter-desc">
+      한 달에 한두 번, 돈과 자산 설계 그리고 아내와의 여행 기록을 이메일로 보내드릴 예정이에요.
+      지금은 구독 폼 자리만 열어 두었어요.
+    </p>
+  </div>
+  <form class="newsletter-form" id="newsletter-form" novalidate>
+    <label class="sr-only" for="newsletter-email">이메일 주소</label>
+    <div class="newsletter-field">
+      <input
+        id="newsletter-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="name@example.com"
+        required
+      />
+      <button type="submit" class="btn btn-primary">미리 알림 받기</button>
+    </div>
+    <p class="newsletter-note" id="newsletter-status" aria-live="polite">
+      아직 발송 시스템은 연결 전이에요. 입력한 이메일은 저장되지 않습니다.
+    </p>
+  </form>
+</section>
+
+<script>
+  const form = document.getElementById('newsletter-form') as HTMLFormElement | null;
+  const email = document.getElementById('newsletter-email') as HTMLInputElement | null;
+  const status = document.getElementById('newsletter-status');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!email || !status) return;
+
+    if (!email.value.trim() || !email.checkValidity()) {
+      status.textContent = '이메일 주소를 한 번 더 확인해 주세요.';
+      status.dataset.state = 'error';
+      email.focus();
+      return;
+    }
+
+    status.textContent =
+      '뉴스레터는 아직 준비 중이에요. 입력한 이메일은 어디에도 저장되지 않았습니다.';
+    status.dataset.state = 'done';
+    form.reset();
+  });
+</script>

@@ -1,0 +1,31 @@
+---
+import { CATEGORIES, CATEGORY_KEYS, href, type CategoryKey } from '../utils/site';
+
+interface Props {
+  active?: CategoryKey | 'all';
+  counts: Record<CategoryKey, number>;
+  total: number;
+}
+
+const { active = 'all', counts, total } = Astro.props;
+---
+
+<nav class="filter-bar" aria-label="카테고리 필터">
+  <div class="filter-pills">
+    <a class="filter-pill" href={href('/')} aria-current={active === 'all' ? 'page' : undefined}>
+      전체 <span>{total}</span>
+    </a>
+    {
+      CATEGORY_KEYS.map((key) => (
+        <a
+          class="filter-pill"
+          href={href(`/category/${key}/`)}
+          aria-current={active === key ? 'page' : undefined}
+        >
+          {CATEGORIES[key].label} <span>{counts[key]}</span>
+        </a>
+      ))
+    }
+  </div>
+  <span class="filter-count">총 {total}편의 기록</span>
+</nav>

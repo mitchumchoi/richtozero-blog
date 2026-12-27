@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES, estimateReadingTime, formatDate, href } from '../utils/site';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  variant?: 'default' | 'featured';
+}
+
+const { post, variant = 'default' } = Astro.props;
+const category = CATEGORIES[post.data.category];
+const readingTime = estimateReadingTime(post.body);
+---
+
+<article class:list={['post-card', variant === 'featured' && 'post-card--featured']}>
+  <a class="post-card-link" href={href(`/posts/${post.id}/`)} aria-label={`${post.data.title} 글 읽기`}>
+    <div class="post-card-media" data-category={post.data.category}>
+      <img
+        src={href(post.data.heroImage)}
+        alt={post.data.heroAlt ?? ''}
+        loading={variant === 'featured' ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+      {variant === 'featured' && <span class="featured-badge">대표 글</span>}
+    </div>
+
+    <div class="post-card-body">
+      <div class="post-meta">
+        <span class="category-pill" data-category={post.data.category}>{category.label}</span>
+        <span class="meta-dot" aria-hidden="true"></span>
+        <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      </div>
+
+      <h3 class="post-card-title">{post.data.title}</h3>
+      <p class="post-card-desc">{post.data.description}</p>
+
+      <div class="post-card-foot">
+        <span class="read-more">
+          글 읽기
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path
+              d="M4 10h11M11 5l5 5-5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <span class="read-time">{readingTime}분</span>
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,462 @@
+---
+const DEFAULTS = {
+  loan: 184000,
+  target: 184000,
+  yieldRate: 15,
+  exempt: 93,
+};
+
+const TAX_RATE = 0.154;
+const nf = new Intl.NumberFormat('ko-KR');
+
+function fmtWon(value: number): string {
+  return `${nf.format(Math.round(value))}원`;
+}
+
+function fmtMan(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) return '0만 원';
+  const man = value / 10000;
+  if (man >= 10000) {
+    const eok = Math.floor(man / 10000);
+    const rest = Math.round(man % 10000);
+    return rest ? `${eok}억 ${nf.format(rest)}만 원` : `${eok}억 원`;
+  }
+  if (man < 100) {
+    return `${nf.format(Math.round(man * 10) / 10)}만 원`;
+  }
+  return `${nf.format(Math.round(man))}만 원`;
+}
+
+const initialNetYield =
+  (DEFAULTS.yieldRate / 100) *
+  (DEFAULTS.exempt / 100 + (1 - DEFAULTS.exempt / 100) * (1 - TAX_RATE));
+const initialPrincipal = (DEFAULTS.target * 12) / initialNetYield;
+const initialAnnualGross = initialPrincipal * (DEFAULTS.yieldRate / 100);
+const initialMonthlyGross = initialAnnualGross / 12;
+const initialAnnualTax = initialAnnualGross * (1 - DEFAULTS.exempt / 100) * TAX_RATE;
+const initialMonthlyNet = initialMonthlyGross - initialAnnualTax / 12;
+const initialCoverage = DEFAULTS.loan > 0 ? (initialMonthlyNet / DEFAULTS.loan) * 100 : 0;
+const initialDiff = initialMonthlyNet - DEFAULTS.loan;
+const initialEffectiveTaxPct = (1 - DEFAULTS.exempt / 100) * TAX_RATE * 100;
+const initialPrincipal50 = (500000 * 12) / initialNetYield;
+const initialBar = Math.min(Math.max(initialCoverage, 0), 100);
+const initialCoverageSummary = `대출 인상분 대비 ${Math.round(initialCoverage)}% · ${
+  initialDiff >= 0 ? '+' : '-'
+}${fmtWon(Math.abs(initialDiff))}`;
+
+const initialSummary =
+  '월 대출 인상분 18.4만 원을 그대로 덮는 계산입니다. 목표 현금흐름을 바꾸면 필요 원금과 세후 분배금이 다시 계산됩니다.';
+---
+
+<section class="hedge-calc" data-hedge-calc aria-labelledby="hedge-calc-title">
+  <header class="hedge-calc__top">
+    <span class="hedge-calc__eyebrow">Interactive Calculator</span>
+    <h3 class="hedge-calc__title" id="hedge-calc-title">월 18.4만 원을 현금흐름으로 덮으려면?</h3>
+    <p class="hedge-calc__lead">
+      월 대출 인상분과 목표 월 현금흐름, 예상 연 분배율과 비과세율을 움직여 보세요. 필요 투자
+      원금과 세후 월 분배금이 바로 바뀝니다.
+    </p>
+  </header>
+
+  <div class="hedge-calc__body">
+    <div class="hedge-calc__controls">
+      <div class="calc-field">
+        <div class="calc-field__head">
+          <label for="calc-loan">월 대출 인상분</label>
+          <span class="calc-field__hint">금리 인상으로 늘어난 월 원리금</span>
+        </div>
+        <div class="calc-field__input">
+          <input
+            id="calc-loan"
+            data-calc="loan"
+            data-calc-number
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="2000000"
+            step="10000"
+            value={DEFAULTS.loan}
+          />
+          <span>원</span>
+        </div>
+        <input
+          class="calc-range"
+          data-calc="loan"
+          data-calc-range
+          type="range"
+          min="0"
+          max="1000000"
+          step="10000"
+          value={DEFAULTS.loan}
+          aria-label="월 대출 인상분 슬라이더"
+        />
+      </div>
+
+      <div class="calc-field">
+        <div class="calc-field__head">
+          <label for="calc-target">목표 월 현금흐름</label>
+          <span class="calc-field__hint">세후로 받고 싶은 월 분배금</span>
+        </div>
+        <div class="calc-field__input">
+          <input
+            id="calc-target"
+            data-calc="target"
+            data-calc-number
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="3000000"
+            step="10000"
+            value={DEFAULTS.target}
+          />
+          <span>원</span>
+        </div>
+        <input
+          class="calc-range"
+          data-calc="target"
+          data-calc-range
+          type="range"
+          min="0"
+          max="1000000"
+          step="10000"
+          value={DEFAULTS.target}
+          aria-label="목표 월 현금흐름 슬라이더"
+        />
+        <div class="calc-presets">
+          <button type="button" class="calc-chip" data-preset="loan">대출 인상분 적용</button>
+          <button type="button" class="calc-chip" data-preset="500000">월 50만 원</button>
+        </div>
+      </div>
+
+      <div class="calc-field calc-field--half">
+        <div class="calc-field__head">
+          <label for="calc-yield">예상 연 분배율</label>
+          <span class="calc-field__hint">배당·분배금 기준</span>
+        </div>
+        <div class="calc-field__input">
+          <input
+            id="calc-yield"
+            data-calc="yield"
+            data-calc-number
+            type="number"
+            inputmode="decimal"
+            min="0.1"
+            max="40"
+            step="0.5"
+            value={DEFAULTS.yieldRate}
+          />
+          <span>%</span>
+        </div>
+        <input
+          class="calc-range"
+          data-calc="yield"
+          data-calc-range
+          type="range"
+          min="5"
+          max="30"
+          step="0.5"
+          value={DEFAULTS.yieldRate}
+          aria-label="예상 연 분배율 슬라이더"
+        />
+      </div>
+
+      <div class="calc-field calc-field--half">
+        <div class="calc-field__head">
+          <label for="calc-exempt">비과세율</label>
+          <span class="calc-field__hint">분배금 중 비과세 비율</span>
+        </div>
+        <div class="calc-field__input">
+          <input
+            id="calc-exempt"
+            data-calc="exempt"
+            data-calc-number
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="100"
+            step="1"
+            value={DEFAULTS.exempt}
+          />
+          <span>%</span>
+        </div>
+        <input
+          class="calc-range"
+          data-calc="exempt"
+          data-calc-range
+          type="range"
+          min="50"
+          max="100"
+          step="1"
+          value={DEFAULTS.exempt}
+          aria-label="비과세율 슬라이더"
+        />
+      </div>
+
+      <button type="button" class="calc-reset" data-calc-reset>초기값으로 되돌리기</button>
+    </div>
+
+    <div class="hedge-calc__results" aria-live="polite">
+      <div class="calc-result-hero">
+        <span class="calc-result-hero__label">필요 투자 원금</span>
+        <strong class="calc-result-hero__value" data-result="principal">
+          {fmtMan(initialPrincipal)}
+        </strong>
+        <span class="calc-result-hero__exact" data-result="principal-exact">
+          {fmtWon(initialPrincipal)}
+        </span>
+      </div>
+
+      <div class="calc-result-grid">
+        <div class="calc-result-item">
+          <span>세전 월 분배금</span>
+          <b data-result="gross-monthly">{fmtWon(initialMonthlyGross)}</b>
+        </div>
+        <div class="calc-result-item">
+          <span>세후 월 분배금</span>
+          <b data-result="net-monthly">{fmtWon(initialMonthlyNet)}</b>
+        </div>
+        <div class="calc-result-item">
+          <span>연 예상 세금</span>
+          <b data-result="annual-tax">{fmtWon(initialAnnualTax)}</b>
+        </div>
+        <div class="calc-result-item">
+          <span>실효세율</span>
+          <b data-result="effective-tax">{initialEffectiveTaxPct.toFixed(1)}%</b>
+        </div>
+      </div>
+
+      <div class="calc-coverage">
+        <div class="calc-coverage__head">
+          <span>대출 인상분 커버율</span>
+          <b data-result="coverage">{Math.round(initialCoverage)}%</b>
+        </div>
+        <div
+          class="calc-coverage__track"
+          role="progressbar"
+          aria-label="대출 인상분 커버율"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={Math.round(Math.min(Math.max(initialCoverage, 0), 100))}
+        >
+          <div class="calc-coverage__bar" data-result="bar" style={`width: ${initialBar}%`}></div>
+        </div>
+        <p class="calc-coverage__summary" data-result="coverage-summary">
+          {initialCoverageSummary}
+        </p>
+      </div>
+
+      <div class="calc-result-foot">
+        <p class="calc-result-summary" data-result="summary">{initialSummary}</p>
+        <p class="calc-result-ref" data-result="fifty">
+          참고: 같은 조건에서 월 50만 원이 필요하면 약 {fmtMan(initialPrincipal50)}이 필요합니다.
+        </p>
+        <p class="calc-result-assumption">
+          가정: 연 분배율 일정, 과세 분배금 세율 15.4%(배당소득세 14% + 지방소득세 1.4%),
+          분배락·운용보수·원금 변동 미반영. 실제 분배금과 세금은 달라질 수 있습니다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  type FieldName = 'loan' | 'target' | 'yield' | 'exempt';
+
+  const TAX_RATE = 0.154;
+  const LIMITS: Record<FieldName, { min: number; max: number }> = {
+    loan: { min: 0, max: 2000000 },
+    target: { min: 0, max: 3000000 },
+    yield: { min: 0.1, max: 40 },
+    exempt: { min: 0, max: 100 },
+  };
+  const DEFAULTS: Record<FieldName, number> = {
+    loan: 184000,
+    target: 184000,
+    yield: 15,
+    exempt: 93,
+  };
+
+  const nf = new Intl.NumberFormat('ko-KR');
+  const fmtWon = (value: number) => `${nf.format(Math.round(value))}원`;
+  const fmtMan = (value: number) => {
+    if (!Number.isFinite(value) || value <= 0) return '0만 원';
+    const man = value / 10000;
+    if (man >= 10000) {
+      const eok = Math.floor(man / 10000);
+      const rest = Math.round(man % 10000);
+      return rest ? `${eok}억 ${nf.format(rest)}만 원` : `${eok}억 원`;
+    }
+    if (man < 100) {
+      return `${nf.format(Math.round(man * 10) / 10)}만 원`;
+    }
+    return `${nf.format(Math.round(man))}만 원`;
+  };
+
+  function clamp(value: number, min: number, max: number): number {
+    return Math.min(Math.max(value, min), max);
+  }
+
+  function initCalculator(root: HTMLElement) {
+    const state: Record<FieldName, number> = { ...DEFAULTS };
+
+    const numberInput = (name: FieldName) =>
+      root.querySelector<HTMLInputElement>(`[data-calc="${name}"][data-calc-number]`);
+    const rangeInput = (name: FieldName) =>
+      root.querySelector<HTMLInputElement>(`[data-calc="${name}"][data-calc-range]`);
+    const output = (name: string) => root.querySelector<HTMLElement>(`[data-result="${name}"]`);
+
+    const setText = (name: string, text: string) => {
+      const el = output(name);
+      if (el) el.textContent = text;
+    };
+
+    function update() {
+      const netYield =
+        (state.yield / 100) *
+        (state.exempt / 100 + (1 - state.exempt / 100) * (1 - TAX_RATE));
+
+      const principal = netYield > 0 ? (state.target * 12) / netYield : 0;
+      const annualGross = principal * (state.yield / 100);
+      const monthlyGross = annualGross / 12;
+      const annualTax = annualGross * (1 - state.exempt / 100) * TAX_RATE;
+      const monthlyNet = monthlyGross - annualTax / 12;
+      const coverage = state.loan > 0 ? (monthlyNet / state.loan) * 100 : 0;
+      const diff = monthlyNet - state.loan;
+      const effectiveTaxPct = (1 - state.exempt / 100) * TAX_RATE * 100;
+      const principal50 = netYield > 0 ? (500000 * 12) / netYield : 0;
+
+      setText('principal', fmtMan(principal));
+      setText('principal-exact', fmtWon(principal));
+      setText('gross-monthly', fmtWon(monthlyGross));
+      setText('net-monthly', fmtWon(monthlyNet));
+      setText('annual-tax', fmtWon(annualTax));
+      setText('effective-tax', `${effectiveTaxPct.toFixed(1)}%`);
+      setText('coverage', state.loan > 0 ? `${Math.round(coverage)}%` : '—');
+      setText(
+        'coverage-summary',
+        state.loan > 0
+          ? `대출 인상분 대비 ${Math.round(coverage)}% · ${diff >= 0 ? '+' : '-'}${fmtWon(
+              Math.abs(diff),
+            )}`
+          : '월 대출 인상분을 입력하면 커버율을 계산합니다.',
+      );
+
+      const bar = output('bar');
+      if (bar) bar.style.width = `${clamp(coverage, 0, 100)}%`;
+
+      const track = bar?.parentElement;
+      if (track) {
+        track.setAttribute('aria-valuenow', String(Math.round(clamp(coverage, 0, 100))));
+      }
+
+      let summary = '';
+      if (state.target <= 0) {
+        summary = '목표 월 현금흐름을 입력하면 필요한 투자 원금을 계산합니다.';
+      } else if (state.loan <= 0) {
+        summary = `월 ${fmtMan(state.target)}의 세후 현금흐름을 만들려면 원금 약 ${fmtMan(
+          principal,
+        )}이 필요합니다.`;
+      } else if (Math.abs(state.target - state.loan) < 1) {
+        summary = `월 대출 인상분 ${fmtMan(state.loan)}을 그대로 덮는 계산입니다. 목표 현금흐름을 바꾸면 필요 원금과 세후 분배금이 다시 계산됩니다.`;
+      } else if (state.target > state.loan) {
+        summary = `목표 현금흐름이 대출 인상분보다 ${fmtMan(
+          state.target - state.loan,
+        )} 많습니다. 대출 인상분을 다 덮고도 ${fmtWon(Math.max(diff, 0))}이 남는 계산입니다.`;
+      } else {
+        summary = `목표 현금흐름이 대출 인상분보다 ${fmtMan(
+          state.loan - state.target,
+        )} 적습니다. 대출 인상분을 전부 덮으려면 목표를 ${fmtMan(state.loan)}으로 올려 보세요.`;
+      }
+      setText('summary', summary);
+      setText(
+        'fifty',
+        `참고: 같은 조건에서 월 50만 원이 필요하면 약 ${fmtMan(principal50)}이 필요합니다.`,
+      );
+    }
+
+    function updateRangeFill(rangeEl: HTMLInputElement) {
+      const min = Number(rangeEl.min);
+      const max = Number(rangeEl.max);
+      const value = Number(rangeEl.value);
+      const pct = max > min ? ((value - min) / (max - min)) * 100 : 0;
+      rangeEl.style.setProperty('--fill', `${clamp(pct, 0, 100)}%`);
+    }
+
+    function syncInputs(source?: FieldName) {
+      (Object.keys(state) as FieldName[]).forEach((name) => {
+        const numberEl = numberInput(name);
+        const rangeEl = rangeInput(name);
+        if (numberEl && name !== source) numberEl.value = String(state[name]);
+        if (rangeEl) {
+          rangeEl.value = String(
+            clamp(state[name], Number(rangeEl.min), Number(rangeEl.max)),
+          );
+          updateRangeFill(rangeEl);
+        }
+      });
+    }
+
+    function setState(name: FieldName, rawValue: number, source?: FieldName) {
+      if (!Number.isFinite(rawValue)) return;
+      state[name] = clamp(rawValue, LIMITS[name].min, LIMITS[name].max);
+      syncInputs(source);
+      update();
+    }
+
+    (Object.keys(LIMITS) as FieldName[]).forEach((name) => {
+      const numberEl = numberInput(name);
+      const rangeEl = rangeInput(name);
+
+      numberEl?.addEventListener('input', () => {
+        if (numberEl.value === '') return;
+        const value = Number(numberEl.value);
+        if (!Number.isFinite(value)) return;
+        state[name] = clamp(value, LIMITS[name].min, LIMITS[name].max);
+        if (rangeEl) {
+          rangeEl.value = String(
+            clamp(state[name], Number(rangeEl.min), Number(rangeEl.max)),
+          );
+          updateRangeFill(rangeEl);
+        }
+        update();
+      });
+
+      numberEl?.addEventListener('blur', () => {
+        const value = numberEl.value === '' ? LIMITS[name].min : Number(numberEl.value);
+        setState(name, Number.isFinite(value) ? value : LIMITS[name].min, undefined);
+        if (numberEl.value !== String(state[name])) numberEl.value = String(state[name]);
+      });
+
+      rangeEl?.addEventListener('input', () => {
+        const value = Number(rangeEl.value);
+        state[name] = value;
+        if (numberEl) numberEl.value = String(value);
+        updateRangeFill(rangeEl);
+        update();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const preset = button.dataset.preset;
+        if (preset === 'loan') setState('target', state.loan);
+        else if (preset) setState('target', Number(preset));
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-calc-reset]').forEach((button) => {
+      button.addEventListener('click', () => {
+        (Object.keys(DEFAULTS) as FieldName[]).forEach((name) => {
+          state[name] = DEFAULTS[name];
+        });
+        syncInputs();
+        update();
+      });
+    });
+
+    syncInputs();
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-hedge-calc]').forEach(initCalculator);
+</script>

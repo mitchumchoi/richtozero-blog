@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import { CATEGORIES, CATEGORY_KEYS, href, type CategoryKey } from '../../utils/site';
+
+export function getStaticPaths() {
+  return CATEGORY_KEYS.map((key) => ({
+    params: { category: key },
+    props: { categoryKey: key },
+  }));
+}
+
+interface Props {
+  categoryKey: CategoryKey;
+}
+
+const { categoryKey } = Astro.props;
+const category = CATEGORIES[categoryKey];
+
+const allPosts = (await getCollection('posts')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const posts = allPosts.filter((post) => post.data.category === categoryKey);
+const counts = Object.fromEntries(
+  CATEGORY_KEYS.map((key) => [key, allPosts.filter((post) => post.data.category === key).length]),
+) as Record<CategoryKey, number>;
+---
+
+<BaseLayout
+  title={category.label}
+  description={category.description}
+  image={category.heroImage}
+  active={categoryKey}
+>
+  <div class="home-shell category-shell">
+    <header class="category-hero" data-category={categoryKey}>
+      <div class="category-hero-copy">
+        <p class="section-kicker">{category.english} · {category.kicker}</p>
+        <h1>{category.label}</h1>
+        <p class="category-hero-desc">{category.description}</p>
+        <div class="category-hero-meta">
+          <span>글 {posts.length}편</span>
+          <span class="meta-dot" aria-hidden="true"></span>
+          <a href={href('/')}>전체 글 보기</a>
+        </div>
+      </div>
+      <div class="category-hero-art" data-category={categoryKey}>
+        <img src={href(category.heroImage)} alt={category.heroAlt} />
+      </div>
+    </header>
+
+    <FilterBar active={categoryKey} counts={counts} total={allPosts.length} />
+
+    <section class="section" aria-label={`${category.label} 글 목록`}>
+      {
+        posts.length > 0 ? (
+          <div class="post-grid">
+            {posts.map((post) => (
+              <PostCard post={post} />
+            ))}
+          </div>
+        ) : (
+          <p class="empty-state">이 카테고리의 첫 글을 준비하고 있습니다.</p>
+        )
+      }
+    </section>
+  </div>
+</BaseLayout>

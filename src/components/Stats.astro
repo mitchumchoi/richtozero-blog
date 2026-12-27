@@ -1,0 +1,25 @@
+---
+interface StatItem {
+  value: string;
+  label: string;
+  note?: string;
+}
+
+interface Props {
+  items: StatItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="stats-grid">
+  {
+    items.map((item) => (
+      <div class="stat-item">
+        <span class="stat-value">{item.value}</span>
+        <span class="stat-label">{item.label}</span>
+        {item.note && <span class="stat-note">{item.note}</span>}
+      </div>
+    ))
+  }
+</div>
