@@ -58,6 +58,7 @@ npm run preview   # 빌드 결과 미리보기
 │   ├── styles/global.css
 │   └── utils/site.ts             # 브랜드·카테고리·base 경로·날짜 유틸
 ├── scripts/verify_playwright.py  # 로컬 Playwright 검증 스크립트
+├── scripts/deploy-gh-pages.sh    # gh-pages 브랜치 대체 배포 스크립트
 └── deploy/github-pages/deploy.workflow.yml  # GitHub Pages 배포 워크플로 원본(아래 'GitHub Pages 미리보기' 참고)
 ```
 
@@ -156,6 +157,18 @@ GitHub Pages 배포 워크플로 원본은 `deploy/github-pages/deploy.workflow.
 - `SITE=https://mitchumchoi.github.io`
 - `BASE_PATH=/richtozero-blog`
 - 결과 URL: <https://mitchumchoi.github.io/richtozero-blog/>
+
+#### 대체 경로: `gh-pages` 브랜치 배포 (클릭 한 번)
+
+워크플로를 아직 못 넣었을 때는 `scripts/deploy-gh-pages.sh`로 빌드 결과를 `gh-pages` 브랜치에 올려 둡니다. (이미 한 번 올려 둠)
+
+```bash
+PATH=/workspace/.local/node/bin:$PATH ./scripts/deploy-gh-pages.sh
+```
+
+- 저장소 Settings → Pages → Build and deployment → Source를 **Deploy from a branch** → `gh-pages` / `(root)`로 저장하면 바로 배포됩니다.
+- 나중에 Actions 배포로 바꿀 때는 Source를 **GitHub Actions**로 바꾸고 `.github/workflows/deploy.yml`을 추가하면 됩니다.
+- `gh-pages` 브랜치는 빌드 결과 전용입니다(소스를 고치지 않음, `.nojekyll` 포함).
 
 ## Playwright 검증
 
