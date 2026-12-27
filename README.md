@@ -144,6 +144,8 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 
 ### GitHub Pages 미리보기
 
+현재(2026-12-27) 공개 상태: <https://mitchumchoi.github.io/richtozero-blog/> — 저장소 Pages Source가 `Deploy from a branch` → `gh-pages` / `(root)`(`build_type: legacy`)로 설정되어 빌드된 사이트가 올라가 있습니다. 글을 고친 뒤에는 아래 `scripts/deploy-gh-pages.sh`를 다시 실행하거나, Actions 워크플로로 전환하세요.
+
 GitHub Pages 배포 워크플로 원본은 `deploy/github-pages/deploy.workflow.yml`에 있습니다.
 (작업 환경의 GitHub App 토큰에 `workflows` 쓰기 권한이 없어 `.github/workflows/deploy.yml` 경로로는 push할 수 없어서, 원본 파일만 이 위치에 둡니다.)
 
