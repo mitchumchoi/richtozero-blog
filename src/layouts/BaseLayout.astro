@@ -27,7 +27,7 @@ const {
 const pageTitle = title
   ? `${title} | 리치 투 제로`
   : '리치 투 제로 (Rich to Zero) | 찰리의 돈과 삶 설계 노트';
-const site = Astro.site ?? new URL('https://richtozero.vercel.app');
+const site = Astro.site ?? new URL('https://richtozero.com');
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(href(image), site);
 ---

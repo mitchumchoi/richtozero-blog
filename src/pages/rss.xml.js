@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { BRAND, CATEGORIES, href } from '../utils/site';
 
 export async function GET(context) {
-  const site = context.site ?? new URL('https://richtozero.vercel.app');
+  const site = context.site ?? new URL('https://richtozero.com');
   const baseSite = new URL(href('/'), site);
   const posts = (await getCollection('posts')).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),

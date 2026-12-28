@@ -131,8 +131,8 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 
 `astro.config.mjs`는 환경변수 두 개를 읽습니다.
 
-- `SITE`: 사이트 도메인 (기본값 `https://richtozero.vercel.app`)
-- `BASE_PATH`: 하위 경로 배포용 base (기본값 `/`)
+- `SITE`: 사이트 도메인 (기본값 `https://richtozero.com`)
+- `BASE_PATH`: 하위 경로 배포용 base (기본값 `/`, 커스텀 도메인 루트)
 
 ### Vercel (추후 연결)
 
@@ -142,9 +142,9 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 - Build Command: `npm run build`
 - Output Directory: `dist`
 
-### GitHub Pages 미리보기
+### GitHub Pages · 커스텀 도메인 `richtozero.com`
 
-현재(2026-12-27) 공개 상태: <https://mitchumchoi.github.io/richtozero-blog/> — 저장소 Pages Source가 `Deploy from a branch` → `gh-pages` / `(root)`(`build_type: legacy`)로 설정되어 빌드된 사이트가 올라가 있습니다. 글을 고친 뒤에는 아래 `scripts/deploy-gh-pages.sh`를 다시 실행하거나, Actions 워크플로로 전환하세요.
+2026-12-28부터 커스텀 도메인 <https://richtozero.com/> 루트 경로(`/`) 기준으로 빌드·배포합니다. `public/CNAME`에 `richtozero.com`이 들어 있어 빌드 결과 `dist/CNAME`에도 그대로 포함됩니다. 저장소 Pages Source는 `Deploy from a branch` → `gh-pages` / `(root)`(`build_type: legacy`)입니다. 글을 고친 뒤에는 아래 `scripts/deploy-gh-pages.sh`를 다시 실행하거나, Actions 워크플로로 전환하세요.
 
 GitHub Pages 배포 워크플로 원본은 `deploy/github-pages/deploy.workflow.yml`에 있습니다.
 (작업 환경의 GitHub App 토큰에 `workflows` 쓰기 권한이 없어 `.github/workflows/deploy.yml` 경로로는 push할 수 없어서, 원본 파일만 이 위치에 둡니다.)
@@ -156,9 +156,9 @@ GitHub Pages 배포 워크플로 원본은 `deploy/github-pages/deploy.workflow.
 2. Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택
 3. 이후 `main`에 push할 때마다 자동으로 빌드·배포됩니다. 활성화 후에는 `deploy/github-pages/` 폴더는 지워도 됩니다.
 
-- `SITE=https://mitchumchoi.github.io`
-- `BASE_PATH=/richtozero-blog`
-- 결과 URL: <https://mitchumchoi.github.io/richtozero-blog/>
+- `SITE=https://richtozero.com`
+- `BASE_PATH=""` (루트 `/`)
+- 결과 URL: <https://richtozero.com/>
 
 #### 대체 경로: `gh-pages` 브랜치 배포 (클릭 한 번)
 
@@ -169,6 +169,7 @@ PATH=/workspace/.local/node/bin:$PATH ./scripts/deploy-gh-pages.sh
 ```
 
 - 저장소 Settings → Pages → Build and deployment → Source를 **Deploy from a branch** → `gh-pages` / `(root)`로 저장하면 바로 배포됩니다.
+- 저장소 Settings → Pages → Custom domain에 `richtozero.com`을 입력하고 저장하세요. DNS는 apex 도메인용 GitHub Pages A 레코드(`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`)와 AAAA 레코드(`2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`)를 `richtozero.com`에 연결해야 합니다. DNS 확인 후 **Enforce HTTPS**를 켜세요.
 - 나중에 Actions 배포로 바꿀 때는 Source를 **GitHub Actions**로 바꾸고 `.github/workflows/deploy.yml`을 추가하면 됩니다.
 - `gh-pages` 브랜치는 빌드 결과 전용입니다(소스를 고치지 않음, `.nojekyll` 포함).
 
