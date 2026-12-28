@@ -1,7 +1,5 @@
 ---
-import { href } from '../utils/site';
-
-type ActiveNav = 'all' | 'asset' | 'happiness' | 'about';
+import { CATEGORIES, CATEGORY_KEYS, href, type ActiveNav } from '../utils/site';
 
 interface Props {
   active?: ActiveNav;
@@ -11,8 +9,11 @@ const { active } = Astro.props;
 
 const navItems: { key: ActiveNav; label: string; href: string }[] = [
   { key: 'all', label: '전체', href: href('/') },
-  { key: 'asset', label: '돈과 자산 설계', href: href('/category/asset/') },
-  { key: 'happiness', label: '행복 연구와 여행', href: href('/category/happiness/') },
+  ...CATEGORY_KEYS.map((key) => ({
+    key,
+    label: CATEGORIES[key].menuLabel,
+    href: href(`/category/${key}/`),
+  })),
   { key: 'about', label: 'About', href: href('/about/') },
 ];
 ---

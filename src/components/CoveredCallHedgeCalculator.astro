@@ -41,7 +41,7 @@ const initialDiff = initialMonthlyNet - DEFAULTS.loan;
 const initialEffectiveTaxPct = (1 - DEFAULTS.exempt / 100) * TAX_RATE * 100;
 const initialPrincipal50 = (500000 * 12) / initialNetYield;
 const initialBar = Math.min(Math.max(initialCoverage, 0), 100);
-const initialCoverageSummary = `대출 인상분 대비 ${Math.round(initialCoverage)}% · ${
+const initialCoverageSummary = `대출 인상분 대비 ${Math.round(initialCoverage)}%, ${
   initialDiff >= 0 ? '+' : '-'
 }${fmtWon(Math.abs(initialDiff))}`;
 
@@ -129,7 +129,7 @@ const initialSummary =
       <div class="calc-field calc-field--half">
         <div class="calc-field__head">
           <label for="calc-yield">예상 연 분배율</label>
-          <span class="calc-field__hint">배당·분배금 기준</span>
+          <span class="calc-field__hint">배당, 분배금 기준</span>
         </div>
         <div class="calc-field__input">
           <input
@@ -189,12 +189,12 @@ const initialSummary =
       <div class="calc-guides">
         <p class="calc-guide">
           <b class="calc-guide__label">예상 연 분배율</b>
-          커버드콜·고배당 ETF는 보통 연 5~20% 선입니다. 높게 잡을수록 필요 원금은 줄지만, 실제
+          커버드콜, 고배당 ETF는 보통 연 5~20% 선입니다. 높게 잡을수록 필요 원금은 줄지만, 실제
           분배금은 달라질 수 있습니다.
         </p>
         <p class="calc-guide">
           <b class="calc-guide__label">비과세율</b>
-          일반 배당 ETF와 미국 커버드콜·배당은 대개 0%(전액 15.4% 과세)이고, 국내주식형
+          일반 배당 ETF와 미국 커버드콜, 배당은 대개 0%(전액 15.4% 과세)이고, 국내주식형
           커버드콜은 옵션 프리미엄이 비과세라 약 90~95%입니다.
         </p>
       </div>
@@ -259,7 +259,7 @@ const initialSummary =
         </p>
         <p class="calc-result-assumption">
           가정: 연 분배율 일정, 과세 분배금 세율 15.4%(배당소득세 14% + 지방소득세 1.4%),
-          분배락·운용보수·원금 변동 미반영. 실제 분배금과 세금은 달라질 수 있습니다.
+          분배락, 운용보수, 원금 변동 미반영. 실제 분배금과 세금은 달라질 수 있습니다.
         </p>
       </div>
     </div>
@@ -278,7 +278,7 @@ const initialSummary =
           aria-pressed="false"
         >
           <span class="calc-type-chip__name">국내 커버드콜</span>
-          <span class="calc-type-chip__meta">연 15% · 비과세 95%</span>
+          <span class="calc-type-chip__meta">연 15%, 비과세 95%</span>
         </button>
         <button
           type="button"
@@ -289,7 +289,7 @@ const initialSummary =
           aria-pressed="false"
         >
           <span class="calc-type-chip__name">국내 고배당 ETF</span>
-          <span class="calc-type-chip__meta">연 5% · 비과세 0%</span>
+          <span class="calc-type-chip__meta">연 5%, 비과세 0%</span>
         </button>
         <button
           type="button"
@@ -300,7 +300,7 @@ const initialSummary =
           aria-pressed="false"
         >
           <span class="calc-type-chip__name">미국 커버드콜/배당</span>
-          <span class="calc-type-chip__meta">연 10% · 비과세 0%</span>
+          <span class="calc-type-chip__meta">연 10%, 비과세 0%</span>
         </button>
       </div>
     </div>
@@ -447,7 +447,7 @@ const initialSummary =
       setText(
         'coverage-summary',
         state.loan > 0
-          ? `대출 인상분 대비 ${Math.round(coverage)}% · ${diff >= 0 ? '+' : '-'}${fmtWon(
+          ? `대출 인상분 대비 ${Math.round(coverage)}%, ${diff >= 0 ? '+' : '-'}${fmtWon(
               Math.abs(diff),
             )}`
           : '월 대출 인상분을 입력하면 커버율을 계산합니다.',

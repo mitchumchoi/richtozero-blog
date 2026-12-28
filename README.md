@@ -2,7 +2,7 @@
 
 > 돈 버는 엔진은 현실적으로, 삶의 선택지는 낭만적으로.
 
-30대 직장인 **찰리**의 통합 콘텐츠 브랜드 《리치 투 제로(Rich to Zero, 리투제)》 개인 블로그입니다. Astro + MDX 기반의 정적 사이트로, `돈과 자산 설계`와 `행복 연구와 여행` 두 카테고리의 글을 쌓습니다.
+30대 직장인 **찰리**의 통합 콘텐츠 브랜드 《리치 투 제로(Rich to Zero, 리투제)》 개인 블로그입니다. Astro + MDX 기반의 정적 사이트로, `돈과 투자`, `삶과 생각`, `여행과 공간`, `AI와 실험` 네 카테고리의 글을 쌓습니다.
 
 ## 기술 스택
 
@@ -31,7 +31,7 @@ npm run preview   # 빌드 결과 미리보기
 ├── astro.config.mjs              # site / base 환경변수, MDX·sitemap 통합
 ├── public/
 │   ├── favicon.svg
-│   └── images/                   # 브랜드 이미지 4종
+│   └── images/                   # 브랜드 삽화와 글 스크린샷
 ├── src/
 │   ├── components/
 │   │   ├── Callout.astro         # MDX용 강조 박스
@@ -75,7 +75,7 @@ npm run preview   # 빌드 결과 미리보기
 title: "글 제목"
 description: "목록과 검색 결과에 보여 줄 한두 문장 요약"
 pubDate: 2026-12-28
-category: asset            # asset | happiness
+category: money            # money | life | travel | ai
 tags: ["태그1", "태그2"]
 heroImage: "/images/richie-moneyplant.png"
 heroAlt: "대표 이미지 대체 텍스트"
@@ -87,10 +87,12 @@ featured: false            # true면 홈의 대표 글로 크게 노출
 
 ### 카테고리
 
-| 키 | 이름 | 설명 |
-|---|---|---|
-| `asset` | 돈과 자산 설계 | 연금, ISA, 세금, 배당, 대출 등 현실적인 자산 설계 |
-| `happiness` | 행복 연구와 여행 | 아내와의 여행, 동네의 좋은 곳, 오늘의 행복 |
+| 키 | 이름 | 영문 라벨 | 설명 |
+|---|---|---|---|
+| `money` | 돈과 투자 | Money & Investing | 주담대, RSU, 연금, ISA, 세금, 배당 등 현실적인 투자 |
+| `life` | 삶과 생각 | Life & Thoughts | 돈의 목적, 부부의 기준, 오래 남는 생각과 습관 |
+| `travel` | 여행과 공간 | Travel & Places | 아내와 다녀온 나들이와 여행, 동네의 좋은 곳, 머무는 공간 |
+| `ai` | AI와 실험 | AI & Experiments | AI 활용, 도메인·블로그 구축, 작은 자동화 |
 
 ### MDX 컴포넌트
 
@@ -129,10 +131,10 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 |---|---|
 | `avatar-charlie.png` | 헤더·푸터·About 프로필 아바타 |
 | `banner-greenhouse.png` | 홈 히어로 배너, 글 2호 대표 이미지 |
-| `charlie-laptop.png` | 글 4호 대표 이미지 |
-| `charlie-bridge.png` | 글 5호 대표 이미지 |
-| `richie-moneyplant.png` | 돈과 자산 설계 대표 삽화, 글 1호 대표 이미지 |
-| `richie-umbrella.png` | 행복 연구와 여행·About 삽화, 글 3호 대표 이미지 |
+| `charlie-laptop.png` | AI와 실험 대표 삽화, 글 4호 대표 이미지 |
+| `charlie-bridge.png` | 삶과 생각 대표 삽화, 글 5호 대표 이미지 |
+| `richie-moneyplant.png` | 돈과 투자 대표 삽화, 글 1호 대표 이미지 |
+| `richie-umbrella.png` | 여행과 공간·About 삽화, 글 3호 대표 이미지 |
 | `cloudflare-checkout.jpg` | 글 4호 본문 스크린샷(Cloudflare 주문 요약) |
 | `cloudflare-dns-record.jpg` | 글 4호 본문 스크린샷(DNS 레코드, DNS only) |
 | `github-pages-https.jpg` | 글 4호 본문 스크린샷(GitHub Pages HTTPS 완료) |
@@ -193,7 +195,7 @@ python3 scripts/verify_playwright.py
 
 스크린샷과 `verification-results.json`이 `screenshots/`에 저장됩니다(`.gitignore`에 포함되어 저장소에는 올라가지 않음).
 
-검증 항목: 홈 데스크톱(1280px)·모바일(375px), 카테고리, About, 글 상세 3편, 계산기 초기값·목표 50만 원·프리셋·복원 동작, 다크모드 토글 및 페이지 이동 후 유지, 콘솔·페이지·네트워크 오류, 가로 넘침.
+검증 항목: 홈 데스크톱(1280px)·모바일(375px), 카테고리 4개, About, 글 상세, 계산기 초기값·목표 50만 원·프리셋·복원 동작, 다크모드 토글 및 페이지 이동 후 유지, 콘솔·페이지·네트워크 오류, 가로 넘침.
 
 ## 글쓰기 원칙
 

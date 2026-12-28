@@ -11,7 +11,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    category: z.enum(['asset', 'happiness']),
+    category: z.enum(['money', 'life', 'travel', 'ai']),
     tags: z.array(z.string()).default([]),
     heroImage: z.string(),
     heroAlt: z.string().optional(),

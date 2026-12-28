@@ -29,6 +29,9 @@
   --sky: #397695;
   --sky-soft: #e2eff7;
 
+  --violet: #6b55a3;
+  --violet-soft: #ece6f8;
+
   --gold: #c89b4b;
 
   --btn-bg: #1e293b;
@@ -79,6 +82,9 @@
 
   --sky: #86bbd9;
   --sky-soft: #1b2c39;
+
+  --violet: #bca8ec;
+  --violet-soft: #272138;
 
   --gold: #e0b56b;
 
@@ -539,6 +545,10 @@ input {
   border-top: 1px solid var(--line);
 }
 
+.hero-stats--axes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .hero-stats dt {
   margin-bottom: 4px;
   color: var(--ink-muted);
@@ -803,20 +813,36 @@ input {
   background: var(--bg-soft);
 }
 
-.post-card-media[data-category='asset'] {
+.post-card-media[data-category='money'] {
   background: #efe9da;
 }
 
-.post-card-media[data-category='happiness'] {
+.post-card-media[data-category='life'] {
+  background: #dfe9d8;
+}
+
+.post-card-media[data-category='travel'] {
   background: #cfe4f2;
 }
 
-[data-theme='dark'] .post-card-media[data-category='asset'] {
+.post-card-media[data-category='ai'] {
+  background: #e6e0f4;
+}
+
+[data-theme='dark'] .post-card-media[data-category='money'] {
   background: #2a271f;
 }
 
-[data-theme='dark'] .post-card-media[data-category='happiness'] {
+[data-theme='dark'] .post-card-media[data-category='life'] {
+  background: #1f2b22;
+}
+
+[data-theme='dark'] .post-card-media[data-category='travel'] {
   background: #1c3141;
+}
+
+[data-theme='dark'] .post-card-media[data-category='ai'] {
+  background: #262138;
 }
 
 .post-card-media img {
@@ -903,24 +929,44 @@ input {
   letter-spacing: -0.005em;
 }
 
-.category-pill[data-category='asset'] {
+.category-pill[data-category='money'] {
   color: #7a4528;
   background: #f5e6da;
 }
 
-.category-pill[data-category='happiness'] {
+.category-pill[data-category='life'] {
+  color: #3d6448;
+  background: #e3f0e2;
+}
+
+.category-pill[data-category='travel'] {
   color: #2c5f7d;
   background: #e1eff7;
 }
 
-[data-theme='dark'] .category-pill[data-category='asset'] {
+.category-pill[data-category='ai'] {
+  color: #58418a;
+  background: #ece6fa;
+}
+
+[data-theme='dark'] .category-pill[data-category='money'] {
   color: #f2c6a8;
   background: #3a281e;
 }
 
-[data-theme='dark'] .category-pill[data-category='happiness'] {
+[data-theme='dark'] .category-pill[data-category='life'] {
+  color: #a8d3b0;
+  background: #1e3024;
+}
+
+[data-theme='dark'] .category-pill[data-category='travel'] {
   color: #a8d3ea;
   background: #1d3040;
+}
+
+[data-theme='dark'] .category-pill[data-category='ai'] {
+  color: #cbbaf2;
+  background: #2c2442;
 }
 
 .post-card-title {
@@ -1186,8 +1232,16 @@ input {
   transform: rotate(1.2deg);
 }
 
-.category-hero-art[data-category='happiness'] {
+.category-hero-art[data-category='life'] {
+  background: #dfe9d8;
+}
+
+.category-hero-art[data-category='travel'] {
   background: #cfe4f2;
+}
+
+.category-hero-art[data-category='ai'] {
+  background: #e6e0f4;
 }
 
 .category-hero-art img {
@@ -1197,8 +1251,12 @@ input {
   object-position: center 33%;
 }
 
-.category-hero-art[data-category='happiness'] img {
-  object-position: center 42%;
+.category-hero-art[data-category='travel'] img {
+  object-position: center 55%;
+}
+
+.category-hero-art[data-category='ai'] img {
+  object-position: 58% center;
 }
 
 .empty-state {
@@ -1283,20 +1341,36 @@ input {
   box-shadow: var(--shadow-card);
 }
 
-.post-hero[data-category='asset'] {
+.post-hero[data-category='money'] {
   background: #efe9da;
 }
 
-.post-hero[data-category='happiness'] {
+.post-hero[data-category='life'] {
+  background: #dfe9d8;
+}
+
+.post-hero[data-category='travel'] {
   background: #cfe4f2;
 }
 
-[data-theme='dark'] .post-hero[data-category='asset'] {
+.post-hero[data-category='ai'] {
+  background: #e6e0f4;
+}
+
+[data-theme='dark'] .post-hero[data-category='money'] {
   background: #2a271f;
 }
 
-[data-theme='dark'] .post-hero[data-category='happiness'] {
+[data-theme='dark'] .post-hero[data-category='life'] {
+  background: #1f2b22;
+}
+
+[data-theme='dark'] .post-hero[data-category='travel'] {
   background: #1c3141;
+}
+
+[data-theme='dark'] .post-hero[data-category='ai'] {
+  background: #262138;
 }
 
 .post-hero img {
@@ -2714,6 +2788,16 @@ input {
   background: var(--accent-soft);
 }
 
+.fact-card--sage {
+  border-color: color-mix(in srgb, var(--sage) 24%, var(--line));
+  background: var(--sage-soft);
+}
+
+.fact-card--violet {
+  border-color: color-mix(in srgb, var(--violet) 22%, var(--line));
+  background: var(--violet-soft);
+}
+
 .fact-number {
   position: absolute;
   top: 21px;
@@ -2730,6 +2814,14 @@ input {
 
 .fact-card--sky .fact-number {
   color: var(--sky);
+}
+
+.fact-card--sage .fact-number {
+  color: var(--sage);
+}
+
+.fact-card--violet .fact-number {
+  color: var(--violet);
 }
 
 .fact-card h3 {
@@ -3026,7 +3118,7 @@ input {
 
   .about-facts {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .fact-card {
@@ -3144,6 +3236,10 @@ input {
     gap: 10px;
     margin-top: 28px;
     padding-top: 18px;
+  }
+
+  .hero-stats--axes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero-stats dt {
@@ -3502,6 +3598,10 @@ input {
   }
 
   .post-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-facts {
     grid-template-columns: minmax(0, 1fr);
   }
 

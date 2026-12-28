@@ -138,12 +138,18 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT / "home-desktop-1280.png"), full_page=True)
     page.screenshot(path=str(OUT / "home-hero-desktop-1280.png"), full_page=False)
 
-    page.goto(f"{BASE}/category/asset/", wait_until="networkidle")
-    page.wait_for_timeout(300)
-    results["category_asset_title"] = page.locator("h1").inner_text()
-    results["category_asset_cards"] = page.locator(".post-card").count()
-    load_all_images(page)
-    page.screenshot(path=str(OUT / "category-asset-desktop-1280.png"), full_page=True)
+    category_counts = {}
+    for category in ("money", "life", "travel", "ai"):
+        page.goto(f"{BASE}/category/{category}/", wait_until="networkidle")
+        page.wait_for_timeout(300)
+        results[f"category_{category}_title"] = page.locator("h1").inner_text()
+        category_counts[category] = page.locator(".post-card").count()
+        check_overflow(page, f"category_{category}_desktop_1280")
+        load_all_images(page)
+        page.screenshot(
+            path=str(OUT / f"category-{category}-desktop-1280.png"), full_page=True
+        )
+    results["category_cards"] = category_counts
 
     page.goto(f"{BASE}/about/", wait_until="networkidle")
     page.wait_for_timeout(300)
@@ -251,6 +257,15 @@ with sync_playwright() as p:
     load_all_images(mpage)
     mpage.screenshot(path=str(OUT / "home-mobile-375.png"), full_page=True)
     mpage.screenshot(path=str(OUT / "home-hero-mobile-375.png"), full_page=False)
+
+    for category in ("money", "life", "travel", "ai"):
+        mpage.goto(f"{BASE}/category/{category}/", wait_until="networkidle")
+        mpage.wait_for_timeout(300)
+        check_overflow(mpage, f"category_{category}_mobile_375")
+        load_all_images(mpage)
+        mpage.screenshot(
+            path=str(OUT / f"category-{category}-mobile-375.png"), full_page=True
+        )
 
     mpage.goto(f"{BASE}/posts/02-mortgage-covered-call-hedge/", wait_until="networkidle")
     mpage.wait_for_timeout(300)

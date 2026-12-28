@@ -1,6 +1,6 @@
 ---
 import Newsletter from './Newsletter.astro';
-import { BRAND, href } from '../utils/site';
+import { BRAND, CATEGORIES, CATEGORY_KEYS, href } from '../utils/site';
 ---
 
 <footer class="site-footer">
@@ -32,8 +32,11 @@ import { BRAND, href } from '../utils/site';
           <h3>둘러보기</h3>
           <ul>
             <li><a href={href('/')}>전체 글</a></li>
-            <li><a href={href('/category/asset/')}>돈과 자산 설계</a></li>
-            <li><a href={href('/category/happiness/')}>행복 연구와 여행</a></li>
+            {
+              CATEGORY_KEYS.map((key) => (
+                <li><a href={href(`/category/${key}/`)}>{CATEGORIES[key].label}</a></li>
+              ))
+            }
             <li><a href={href('/about/')}>About</a></li>
           </ul>
         </div>
