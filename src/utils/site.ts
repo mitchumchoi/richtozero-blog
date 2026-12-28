@@ -9,7 +9,7 @@ export const BRAND = {
   slogan: '돈 버는 엔진은 현실적으로,\n삶의 선택지는 낭만적으로.',
   description:
     '30대 직장인 찰리가 연금, ISA, 배당, 주식으로 선택권을 만들고 그 위에 아내와의 여행과 일상을 쌓는 기록입니다.',
-  threadsArthur: 'https://www.threads.com/@arthur.aha',
+  threadsCharlie: 'https://www.threads.com/@charlie.richtozero',
   threadsCloud: 'https://www.threads.com/@cloudhappinesslab',
 };
 
