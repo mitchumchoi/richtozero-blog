@@ -46,7 +46,9 @@ npm run preview   # 빌드 결과 미리보기
 │   ├── content/posts/            # MDX 글
 │   │   ├── 01-why-rich-to-zero.mdx
 │   │   ├── 02-mortgage-covered-call-hedge.mdx
-│   │   └── 03-jangheung-chamsutgama-guide.mdx
+│   │   ├── 03-jangheung-chamsutgama-guide.mdx
+│   │   ├── 04-custom-domain-blog-build.mdx
+│   │   └── 05-die-with-zero-to-rich-to-zero.mdx
 │   ├── layouts/BaseLayout.astro  # SEO, 테마 초기화, 헤더/푸터
 │   ├── pages/
 │   │   ├── index.astro
@@ -123,7 +125,9 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 | 파일 | 용도 |
 |---|---|
 | `avatar-charlie.png` | 헤더·푸터·About 프로필 아바타 |
-| `banner-greenhouse.png` | 홈 히어로 배너, 글 2호·4호 대표 이미지 |
+| `banner-greenhouse.png` | 홈 히어로 배너, 글 2호 대표 이미지 |
+| `charlie-laptop.png` | 글 4호 대표 이미지 |
+| `charlie-bridge.png` | 글 5호 대표 이미지 |
 | `richie-moneyplant.png` | 돈과 자산 설계 대표 삽화, 글 1호 대표 이미지 |
 | `richie-umbrella.png` | 행복 연구와 여행·About 삽화, 글 3호 대표 이미지 |
 | `cloudflare-checkout.jpg` | 글 4호 본문 스크린샷(Cloudflare 주문 요약) |

@@ -843,6 +843,10 @@ input {
   object-position: center 58%;
 }
 
+.post-card-media img[src*='charlie-bridge'] {
+  object-position: center 41%;
+}
+
 .featured-badge {
   position: absolute;
   top: 18px;
@@ -1312,6 +1316,10 @@ input {
 
 .post-hero img[src*='banner-greenhouse'] {
   object-position: center 58%;
+}
+
+.post-hero img[src*='charlie-bridge'] {
+  object-position: center 41%;
 }
 
 .post-layout {
