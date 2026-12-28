@@ -118,14 +118,17 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 
 ## 이미지
 
-`public/images/`의 네 이미지는 `href('/images/...')` 헬퍼로 불러옵니다. GitHub Pages 하위 경로에서도 자동으로 base가 붙습니다.
+`public/images/`의 이미지는 `href('/images/...')` 헬퍼로 불러옵니다. GitHub Pages 하위 경로에서도 자동으로 base가 붙습니다.
 
 | 파일 | 용도 |
 |---|---|
 | `avatar-charlie.png` | 헤더·푸터·About 프로필 아바타 |
-| `banner-greenhouse.png` | 홈 히어로 배너, 글 2호 대표 이미지 |
+| `banner-greenhouse.png` | 홈 히어로 배너, 글 2호·4호 대표 이미지 |
 | `richie-moneyplant.png` | 돈과 자산 설계 대표 삽화, 글 1호 대표 이미지 |
 | `richie-umbrella.png` | 행복 연구와 여행·About 삽화, 글 3호 대표 이미지 |
+| `cloudflare-checkout.jpg` | 글 4호 본문 스크린샷(Cloudflare 주문 요약) |
+| `cloudflare-dns-record.jpg` | 글 4호 본문 스크린샷(DNS 레코드, DNS only) |
+| `github-pages-https.jpg` | 글 4호 본문 스크린샷(GitHub Pages HTTPS 완료) |
 
 ## 배포
 

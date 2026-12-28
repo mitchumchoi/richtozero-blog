@@ -1582,6 +1582,35 @@ input {
   border-top: 1px solid var(--line);
 }
 
+/* ---------- Inline screenshot figures ---------- */
+
+.prose > figure.shot {
+  max-width: 540px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.prose > figure.shot img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.prose > figure.shot figcaption {
+  margin-top: 12px;
+  padding: 0 6px 4px;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  line-height: 1.62;
+  text-align: center;
+  word-break: keep-all;
+}
+
 .prose > .callout,
 .prose > .stats-grid,
 .prose > .hedge-calc {
