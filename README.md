@@ -53,6 +53,8 @@ npm run preview   # 빌드 결과 미리보기
 │   ├── pages/
 │   │   ├── index.astro
 │   │   ├── about.astro
+│   │   ├── privacy.astro          # 개인정보처리방침 (/privacy/)
+│   │   ├── contact.astro          # 문의 및 안내 (/contact/)
 │   │   ├── category/[category].astro
 │   │   ├── posts/[...slug].astro
 │   │   ├── rss.xml.js
