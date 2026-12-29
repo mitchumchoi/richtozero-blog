@@ -1,10 +1,10 @@
 ---
-title: "서버비 0원 개인 블로그, 도메인 1.5만 원으로 1시간 만에 직접 만든 기록"
-description: "네이버도 Ghost도 아닌 GitHub Pages와 Astro+MDX를 고른 이유, 도메인 1년 $11.17, 그리고 HTTPS까지 붙이는 동안 막혔던 함정 두 가지. 서버비 0원으로 richtozero.com을 직접 연결하고 38분 만에 끝낸 기록이다."
+title: "서버비 0원 개인 블로그, 도메인 1.5만 원으로 38분 만에 만든 기록"
+description: "서버비 0원 개인 블로그를 GitHub Pages와 Astro+MDX로 38분 만에 만든 기록. 도메인 1년 $11.17, HTTPS 연결에서 막힌 함정 두 가지까지 정리했다."
 pubDate: 2026-12-28
 category: ai
 tags: ["리치 투 제로", "개인 블로그", "Cloudflare", "GitHub Pages", "Astro", "도메인"]
-heroImage: "/images/charlie-laptop.png"
+heroImage: "/images/charlie-laptop.webp"
 heroAlt: "책장 앞 책상에서 노트북으로 블로그를 만지는 찰리"
 featured: false
 ---
@@ -29,7 +29,7 @@ import { href } from '../../utils/site';
 
 - **글이 파일로 남는다.** MDX 파일 하나가 글 하나다. 서비스가 사라져도 파일은 그대로다.
 - **호스팅비가 0원이다.** 정적 HTML이라 GitHub Pages에 그대로 올리면 되고, SSL 인증서도 무료다.
-- **글 안에 위젯을 넣을 수 있다.** 2호 글의 커버드콜 계산기처럼 직접 만든 컴포넌트를 글에 넣을 수 있다.
+- **글 안에 위젯을 넣을 수 있다.** <a href={href('/posts/02-mortgage-covered-call-hedge/')}>2호 글의 커버드콜 계산기</a>처럼 직접 만든 컴포넌트를 글에 넣을 수 있다.
 
 대신 글을 고칠 때마다 직접 빌드해 올려야 하는 불편은 감수했다.
 
@@ -41,11 +41,12 @@ Cloudflare는 도메인을 도매 원가 그대로 판다. `$11.17`이 첫 해�
 
 <figure class="shot">
   <img
-    src={href('/images/cloudflare-checkout.jpg')}
+    src={href('/images/cloudflare-checkout.webp')}
     alt="Cloudflare 주문 요약 화면. richtozero.com 1년 $11.17, WHOIS Privacy와 DNSSEC, Email Forwarding 무료 포함, Due today $11.17."
     width="945"
     height="916"
     loading="lazy"
+    decoding="async"
   />
   <figcaption>Cloudflare 주문 요약. 1년 $11.17에 WHOIS 보호, DNSSEC, 이메일 포워딩이 포함된다.</figcaption>
 </figure>
@@ -66,11 +67,12 @@ Proxy status가 켜져 있으면 주황 구름이 된다. Cloudflare가 내 트�
 
 <figure class="shot">
   <img
-    src={href('/images/cloudflare-dns-record.jpg')}
+    src={href('/images/cloudflare-dns-record.webp')}
     alt="Cloudflare DNS 레코드 추가 화면. Type A, Name @, IPv4 address 185.199.108.153, Proxy status는 꺼진 DNS only."
     width="945"
     height="1540"
     loading="lazy"
+    decoding="async"
   />
   <figcaption>A 레코드 추가 화면. Proxy status가 꺼진 회색 구름, DNS only 상태여야 한다.</figcaption>
 </figure>
@@ -83,18 +85,19 @@ DNS를 넣고 저장했더니 Check DNS successful은 금방 떴고 `http://rich
 
 <figure class="shot">
   <img
-    src={href('/images/github-pages-https.jpg')}
+    src={href('/images/github-pages-https.webp')}
     alt="GitHub Pages Custom domain 설정 화면. richtozero.com, DNS check successful, Enforce HTTPS 체크 완료."
     width="945"
     height="906"
     loading="lazy"
+    decoding="async"
   />
   <figcaption>Custom domain에 richtozero.com을 넣고, DNS check successful과 Enforce HTTPS 체크까지 끝난 화면.</figcaption>
 </figure>
 
 ## 결과: 나간 돈은 연 1.5만 원뿐
 
-지금 https://richtozero.com/ 은 자물쇠가 붙은 HTTPS로 열린다. 연 1.5만 원이 전부이고 다른 고정비는 없다. 글을 고칠 때마다 직접 빌드해 올리는 번거로움은 남지만, 주소도 글도 코드도 내 손에 남는다. 이 블로그를 왜 시작했는지는 5호 글에 따로 적었다.
+지금 https://richtozero.com/ 은 자물쇠가 붙은 HTTPS로 열린다. 연 1.5만 원이 전부이고 다른 고정비는 없다. 글을 고칠 때마다 직접 빌드해 올리는 번거로움은 남지만, 주소도 글도 코드도 내 손에 남는다. 이 블로그를 왜 시작했는지는 <a href={href('/posts/05-die-with-zero-to-rich-to-zero/')}>5호 글</a>에 따로 적었다.
 
 <Callout tone="sage" label="실전 메모">
 

@@ -11,15 +11,17 @@ interface Props {
   active?: ActiveNav;
   article?: boolean;
   pubDate?: Date;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
   description = BRAND.description,
-  image = '/images/banner-greenhouse.png',
+  image = '/images/banner-greenhouse.webp',
   active,
   article = false,
   pubDate,
+  jsonLd,
 } = Astro.props;
 
 const pageTitle = title
@@ -28,6 +30,10 @@ const pageTitle = title
 const site = Astro.site ?? new URL('https://richtozero.com');
 const canonical = new URL(Astro.url.pathname, site);
 const ogImage = new URL(href(image), site);
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// </script> 등으로 JSON-LD가 깨지지 않도록 '<'를 이스케이프한다.
+const serializeJsonLd = (data: Record<string, unknown>) =>
+  JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -74,6 +80,11 @@ const ogImage = new URL(href(image), site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.href} />
     {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
+    {
+      jsonLdList.map((data) => (
+        <script type="application/ld+json" set:html={serializeJsonLd(data)} />
+      ))
+    }
 
     <script is:inline>
       (() => {

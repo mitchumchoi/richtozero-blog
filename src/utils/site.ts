@@ -36,7 +36,7 @@ export const CATEGORIES: Record<
     kicker: '돈 버는 엔진',
     description:
       '주담대, RSU, 연금, ISA, 배당, 세금까지. 직접 공부하고 내 계좌에 적용해 본 숫자를 쉬운 말로 적습니다.',
-    heroImage: '/images/richie-moneyplant.png',
+    heroImage: '/images/richie-moneyplant.webp',
     heroAlt: '온실에서 돈나무 화분을 돌보는 찰리 캐릭터',
   },
   life: {
@@ -47,7 +47,7 @@ export const CATEGORIES: Record<
     kicker: '삶의 선택지',
     description:
       '돈의 목적, 부부의 기준, 오래 남는 생각과 습관. 숫자 너머의 삶을 만드는 기록입니다.',
-    heroImage: '/images/charlie-bridge.png',
+    heroImage: '/images/charlie-bridge.webp',
     heroAlt: '물 위에 놓인 돈 다발 다리를 건너는 사람에게 손을 내미는 찰리',
   },
   travel: {
@@ -58,7 +58,7 @@ export const CATEGORIES: Record<
     kicker: '가 본 곳, 머문 곳',
     description:
       '아내와 다녀온 근교 나들이와 해외 여행, 동네의 좋은 곳, 머무는 공간의 기억을 기록합니다.',
-    heroImage: '/images/richie-umbrella.png',
+    heroImage: '/images/richie-umbrella.webp',
     heroAlt: '돈이 쏟아지는 하늘 아래 우산을 든 찰리 캐릭터',
   },
   ai: {
@@ -69,12 +69,30 @@ export const CATEGORIES: Record<
     kicker: '직접 해 본 실험',
     description:
       'AI와 함께 만들어 본 것, 도메인과 블로그 구축, 작은 자동화까지. 직접 손으로 해 본 실험을 남깁니다.',
-    heroImage: '/images/charlie-laptop.png',
+    heroImage: '/images/charlie-laptop.webp',
     heroAlt: '책장 앞 책상에서 노트북으로 블로그를 만지는 찰리',
   },
 };
 
 export const CATEGORY_KEYS = Object.keys(CATEGORIES) as CategoryKey[];
+
+/** `public/images/`에 있는 WebP 이미지의 실제 픽셀 크기(CLS 방지용 width/height). */
+export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  '/images/avatar-charlie.webp': { width: 512, height: 512 },
+  '/images/banner-greenhouse.webp': { width: 1280, height: 720 },
+  '/images/charlie-bridge.webp': { width: 736, height: 994 },
+  '/images/charlie-chamsutgama.webp': { width: 1280, height: 720 },
+  '/images/charlie-laptop.webp': { width: 1280, height: 720 },
+  '/images/richie-moneyplant.webp': { width: 600, height: 900 },
+  '/images/richie-umbrella.webp': { width: 672, height: 1452 },
+  '/images/cloudflare-checkout.webp': { width: 945, height: 916 },
+  '/images/cloudflare-dns-record.webp': { width: 945, height: 1540 },
+  '/images/github-pages-https.webp': { width: 945, height: 906 },
+};
+
+export function imageDimensions(path: string): { width: number; height: number } {
+  return IMAGE_DIMENSIONS[path] ?? { width: 1200, height: 630 };
+}
 
 /** 하위 경로(GitHub Pages base)를 붙여 사이트 내부 링크를 만든다. */
 export function href(path = '/'): string {

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import FilterBar from '../../components/FilterBar.astro';
-import { CATEGORIES, CATEGORY_KEYS, href, type CategoryKey } from '../../utils/site';
+import { CATEGORIES, CATEGORY_KEYS, href, imageDimensions, type CategoryKey } from '../../utils/site';
 
 export function getStaticPaths() {
   return CATEGORY_KEYS.map((key) => ({
@@ -18,6 +18,7 @@ interface Props {
 
 const { categoryKey } = Astro.props;
 const category = CATEGORIES[categoryKey];
+const heroSize = imageDimensions(category.heroImage);
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -47,7 +48,13 @@ const counts = Object.fromEntries(
         </div>
       </div>
       <div class="category-hero-art" data-category={categoryKey}>
-        <img src={href(category.heroImage)} alt={category.heroAlt} />
+        <img
+          src={href(category.heroImage)}
+          alt={category.heroAlt}
+          width={heroSize.width}
+          height={heroSize.height}
+          decoding="async"
+        />
       </div>
     </header>
 

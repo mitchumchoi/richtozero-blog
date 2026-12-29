@@ -77,7 +77,7 @@ description: "목록과 검색 결과에 보여 줄 한두 문장 요약"
 pubDate: 2026-12-28
 category: money            # money | life | travel | ai
 tags: ["태그1", "태그2"]
-heroImage: "/images/richie-moneyplant.png"
+heroImage: "/images/richie-moneyplant.webp"
 heroAlt: "대표 이미지 대체 텍스트"
 featured: false            # true면 홈의 대표 글로 크게 노출
 ---
@@ -125,19 +125,21 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 
 ## 이미지
 
-`public/images/`의 이미지는 `href('/images/...')` 헬퍼로 불러옵니다. GitHub Pages 하위 경로에서도 자동으로 base가 붙습니다.
+`public/images/`의 이미지는 `href('/images/...')` 헬퍼로 불러옵니다. GitHub Pages 하위 경로에서도 자동으로 base가 붙습니다. 2026-12-29에 모든 이미지를 WebP로 변환했습니다(`scripts/optimize-images.py`). 원본 PNG·JPG는 git 이력에 남아 있습니다.
 
-| 파일 | 용도 |
-|---|---|
-| `avatar-charlie.png` | 헤더·푸터·About 프로필 아바타 |
-| `banner-greenhouse.png` | 홈 히어로 배너, 글 2호 대표 이미지 |
-| `charlie-laptop.png` | AI와 실험 대표 삽화, 글 4호 대표 이미지 |
-| `charlie-bridge.png` | 삶과 생각 대표 삽화, 글 5호 대표 이미지 |
-| `richie-moneyplant.png` | 돈과 투자 대표 삽화, 글 1호 대표 이미지 |
-| `richie-umbrella.png` | 여행과 공간·About 삽화, 글 3호 대표 이미지 |
-| `cloudflare-checkout.jpg` | 글 4호 본문 스크린샷(Cloudflare 주문 요약) |
-| `cloudflare-dns-record.jpg` | 글 4호 본문 스크린샷(DNS 레코드, DNS only) |
-| `github-pages-https.jpg` | 글 4호 본문 스크린샷(GitHub Pages HTTPS 완료) |
+| 파일 | 용도 | 실제 크기 |
+|---|---|---|
+| `avatar-charlie.webp` | 헤더·푸터·About 프로필 아바타 | 512×512 |
+| `banner-greenhouse.webp` | 홈 히어로 배너, 글 2호 대표 이미지 | 1280×720 |
+| `charlie-laptop.webp` | AI와 실험 대표 삽화, 글 4호 대표 이미지 | 1280×720 |
+| `charlie-bridge.webp` | 삶과 생각 대표 삽화, 글 5호 대표 이미지 | 736×994 |
+| `richie-moneyplant.webp` | 돈과 투자 대표 삽화, 글 1호 대표 이미지 | 600×900 |
+| `richie-umbrella.webp` | 여행과 공간·About 삽화, 글 3호 대표 이미지 | 672×1452 |
+| `cloudflare-checkout.webp` | 글 4호 본문 스크린샷(Cloudflare 주문 요약) | 945×916 |
+| `cloudflare-dns-record.webp` | 글 4호 본문 스크린샷(DNS 레코드, DNS only) | 945×1540 |
+| `github-pages-https.webp` | 글 4호 본문 스크린샷(GitHub Pages HTTPS 완료) | 945×906 |
+
+이미지의 실제 픽셀 크기는 `src/utils/site.ts`의 `IMAGE_DIMENSIONS`에 두고 `width`/`height`(CLS 방지)로 씁니다. 새 이미지를 추가하면 이 표에도 크기를 적어 주세요.
 
 ## 배포
 

@@ -4,6 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import FilterBar from '../components/FilterBar.astro';
 import { BRAND, CATEGORY_KEYS, href, type CategoryKey } from '../utils/site';
+import { websiteSchema } from '../utils/schema';
+
+const site = Astro.site ?? new URL('https://richtozero.com');
+const jsonLd = websiteSchema(site);
 
 const posts = (await getCollection('posts')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -15,7 +19,7 @@ const counts = Object.fromEntries(
 ) as Record<CategoryKey, number>;
 ---
 
-<BaseLayout active="all">
+<BaseLayout active="all" jsonLd={jsonLd}>
   <div class="home-shell">
     <div class="issue-strip" aria-hidden="true">
       <span>Vol. 01 · December 2026</span>
@@ -73,15 +77,16 @@ const counts = Object.fromEntries(
       <div class="hero-visual">
         <div class="hero-frame">
           <img
-            src={href('/images/banner-greenhouse.png')}
+            src={href('/images/banner-greenhouse.webp')}
             alt="온실에서 돈나무 화분을 가꾸는 찰리"
-            width="1344"
-            height="756"
+            width="1280"
+            height="720"
             fetchpriority="high"
+            decoding="async"
           />
           <div class="hero-badge">
             <img
-              src={href('/images/avatar-charlie.png')}
+              src={href('/images/avatar-charlie.webp')}
               alt=""
               width="38"
               height="38"

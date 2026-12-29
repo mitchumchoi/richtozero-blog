@@ -8,7 +8,9 @@ import {
   estimateReadingTime,
   formatDate,
   href,
+  imageDimensions,
 } from '../../utils/site';
+import { blogPostingSchemas } from '../../utils/schema';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
@@ -26,6 +28,22 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const category = CATEGORIES[post.data.category];
 const readingTime = estimateReadingTime(post.body);
+const heroSize = imageDimensions(post.data.heroImage);
+const site = Astro.site ?? new URL('https://richtozero.com');
+const jsonLd = blogPostingSchemas(
+  site,
+  {
+    id: post.id,
+    title: post.data.title,
+    description: post.data.description,
+    pubDate: post.data.pubDate,
+    updatedDate: post.data.updatedDate,
+    heroImage: post.data.heroImage,
+    tags: post.data.tags,
+    category: post.data.category,
+  },
+  Astro.url.pathname,
+);
 
 const allPosts = (await getCollection('posts')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -41,6 +59,7 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
   active={post.data.category}
   article
   pubDate={post.data.pubDate}
+  jsonLd={jsonLd}
 >
   <div class="post-page">
     <article class="post-article">
@@ -69,7 +88,10 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
         <img
           src={href(post.data.heroImage)}
           alt={post.data.heroAlt ?? ''}
+          width={heroSize.width}
+          height={heroSize.height}
           fetchpriority="high"
+          decoding="async"
         />
       </figure>
 
@@ -130,7 +152,7 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
           <div class="aside-card author-card">
             <img
               class="author-avatar"
-              src={href('/images/avatar-charlie.png')}
+              src={href('/images/avatar-charlie.webp')}
               alt=""
               width="56"
               height="56"

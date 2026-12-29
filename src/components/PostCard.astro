@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { CATEGORIES, estimateReadingTime, formatDate, href } from '../utils/site';
+import { CATEGORIES, estimateReadingTime, formatDate, href, imageDimensions } from '../utils/site';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -10,6 +10,7 @@ interface Props {
 const { post, variant = 'default' } = Astro.props;
 const category = CATEGORIES[post.data.category];
 const readingTime = estimateReadingTime(post.body);
+const heroSize = imageDimensions(post.data.heroImage);
 ---
 
 <article class:list={['post-card', variant === 'featured' && 'post-card--featured']}>
@@ -18,6 +19,8 @@ const readingTime = estimateReadingTime(post.body);
       <img
         src={href(post.data.heroImage)}
         alt={post.data.heroAlt ?? ''}
+        width={heroSize.width}
+        height={heroSize.height}
         loading={variant === 'featured' ? 'eager' : 'lazy'}
         decoding="async"
       />
