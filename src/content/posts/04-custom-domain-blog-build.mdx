@@ -1,108 +1,50 @@
 ---
-title: "서버비 0원 개인 블로그, 도메인 1.5만 원으로 38분 만에 끝낸 기록"
-description: "서버비 0원 개인 블로그를 GitHub Pages와 Astro+MDX로 만들었다. 도메인 1년 $11.17, HTTPS 연결까지 38분. 막혔던 함정 두 가지도 정리했다."
+title: "10년간 6번 이사한 블로그 유목민이 연 1.5만 원에 정착한 이유"
+description: "네이버, 워드프레스, 티스토리, 고스트 프로를 거쳐 AI 에이전트와 함께 연 1만 5천 원으로 내 땅 블로그 richtozero.com을 만든 10년 기록."
 pubDate: 2026-12-28
 category: ai
-tags: ["리치 투 제로", "개인 블로그", "Cloudflare", "GitHub Pages", "Astro", "도메인"]
+tags: ["블로그", "AI 에이전트", "도메인", "리치 투 제로"]
 heroImage: "/images/charlie-laptop.webp"
 heroAlt: "책장 앞 책상에서 노트북으로 블로그를 만지는 찰리"
 featured: false
 ---
 
-import Callout from '../../components/Callout.astro';
-import Stats from '../../components/Stats.astro';
-import { href } from '../../utils/site';
+2014년 군대에서 시작한 첫 네이버 블로그부터 텀블러, 워드프레스, 티스토리, 네이버 투자 블로그, 그리고 고스트 프로(Ghost Pro)까지. 돌이켜 보면 지난 10년 동안 플랫폼만 6번도 넘게 옮겨 다녔다.
 
-`richtozero.com` 주소를 샀다. 1년에 11.17달러, 원화로 약 14,900원이다. 도메인 결제부터 HTTPS 연결까지 38분 정도 걸렸다.
+매번 이번에는 다를 거라고 믿었다. 하지만 2017년 네이버에서 365일 하루도 빠짐없이 글을 쓰고도 월 수익은 2~3만 원에 그쳤고, 텀블러와 티스토리는 방문자가 없어 벽을 보고 쓰는 기분이었다. 2023년 다시 도전한 네이버 투자 블로그도 본업이 바빠지며 흐지부지됐다.
 
-<Stats items={[
-  { value: '$11.17', label: '도메인 1년 값', note: '약 14,900원, 1년차와 갱신가 동일' },
-  { value: '0원', label: '서버와 호스팅 비용', note: 'GitHub Pages 정적 호스팅' },
-  { value: '38분', label: '결제부터 HTTPS까지', note: '중간에 두 번 막혔지만 금방 해결' }
-]} />
+## 왜 네이버만으로는 부족했을까
 
-## 고정비 0원, 왜 Astro+MDX였나
+한국에서 블로그를 한다고 하면 열에 아홉은 네이버 블로그를 떠올린다. 나도 실제로 네이버 블로그를 서브로 운영하고 있다. 글쓰기가 쉽고, 일상 후기나 맛집 정보는 네이버 검색으로 사람이 훨씬 잘 들어온다. 댓글과 공감 같은 반응이 있어 글 쓰는 재미도 확실하다.
 
-가장 쉬운 선택지는 사람이 많은 네이버 블로그다. 검색 유입은 좋지만 글 안에 계산기를 넣거나 구조를 바꾸는 데에는 한계가 있다. Ghost는 깔끔하지만 매달 구독료가 나간다. 고정비를 달고 돌아가는 블로그는 원치 않았다.
+그런데 내 이야기를 길게 쌓아 둘 본진은 따로 만들고 싶었다. 네이버 블로그는 쉽게 말해 번화가에 있는 남의 건물에 세 들어 사는 것과 비슷하다. 유동 인구가 많아서 사람은 잘 오지만, 건물 주인이 규칙을 바꾸거나 가게 배치(디자인)에 한계가 있을 때 내가 할 수 있는 게 별로 없다.
 
-그래서 고른 조합이 GitHub Pages, Astro, MDX다.
+반면 내 주소로 만든 블로그는 내 땅에 지은 작은 건물이다. 글이 100편이 되든 500편이 되든 내 자산으로 온전히 남고, 앞으로 전자책이나 뉴스레터, 내가 직접 만든 계산기 같은 기능도 눈치 보지 않고 자유롭게 붙일 수 있다. 그래서 연 $11.17, 한국 돈으로 1만 5천 원 남짓을 내고 richtozero.com이라는 내 주소를 샀다.
 
-- **글이 파일로 남는다.** MDX 파일 하나가 글 하나다. 서비스가 사라져도 파일은 그대로다.
-- **호스팅비가 0원이다.** 정적 HTML이라 GitHub Pages에 그대로 올리면 되고, SSL 인증서도 무료다.
-- **글 안에 위젯을 넣을 수 있다.** <a href={href('/posts/02-mortgage-covered-call-hedge/')}>2호 글의 커버드콜 계산기</a>처럼 직접 만든 컴포넌트를 글에 넣을 수 있다.
+## 워드프레스도 고스트 프로도 있는데, 왜 다른 방식을 골랐을까
 
-대신 글을 고칠 때마다 직접 빌드해 올려야 하는 불편은 감수했다.
+내 주소로 블로그를 만든다고 하면 보통 워드프레스를 많이 떠올린다. 나도 예전에 직접 써 봤고, 한때는 블로그와 뉴스레터, 유료 멤버십이 한곳에 묶여 깔끔한 고스트 프로(Ghost Pro)까지 정착해 봤다. 그런데 막상 따져 보니 걸리는 게 두 가지 있었다.
 
-## 도메인값 $11.17, 왜 Cloudflare였나
+첫째는 고정비다. 워드프레스는 글과 사진을 보관할 인터넷 서버를 빌려 써야 해서 매달 임대료(호스팅비)가 나가고, 고스트 프로도 가장 저렴한 요금제가 월 2~3만 원, 1년이면 20~30만 원이다. 글이 아직 충분히 쌓이지 않은 상태에서 매달 고정비가 붙는 게 영 내키지 않았다.
 
-도메인 등록업체는 국내외 6곳을 같은 조건으로 견줘 봤다. 결론은 **첫 해 특가**보다 **갱신가가 오르지 않는 곳**이었다.
+둘째는 관리의 번거로움이다. 워드프레스는 화면을 꾸미고 기능을 추가하다 보면 플러그인 충돌이나 보안 업데이트를 내가 직접 챙겨야 했다. 글쓰기보다 꾸미기 공부에 시간을 더 쓰게 되는 셈인데, 직장 다니면서 블로그에 힘을 다 빼고 싶지는 않았다.
 
-Cloudflare는 도메인을 도매 원가 그대로 판다. `$11.17`이 첫 해에도, 갱신할 때도 같고 WHOIS 개인정보 보호, DNSSEC, 이메일 포워딩도 무료다. 3년 합계로는 3,600원 정도 더 싼 곳도 있었지만, 첫 해 특가가 사라질 수 있는 곳에 주소를 맡기고 싶지 않았다.
+그래서 고른 게 개발자들이 코드를 보관하는 무료 공간(GitHub)에 내 블로그 파일을 올려 두고, 무료로 웹에 띄우는 방식이었다. 이 방식은 복잡한 관리가 거의 없고, 매달 나가는 서버 임대료도 0원이다. 돈이 들어간 건 내 주소값 연 1만 5천 원뿐이다.
 
-<figure class="shot">
-  <img
-    src={href('/images/cloudflare-checkout.webp')}
-    alt="Cloudflare 주문 요약 화면. richtozero.com 1년 $11.17, WHOIS Privacy와 DNSSEC, Email Forwarding 무료 포함, Due today $11.17."
-    width="945"
-    height="916"
-    loading="lazy"
-    decoding="async"
-  />
-  <figcaption>Cloudflare 주문 요약. 1년 $11.17에 WHOIS 보호, DNSSEC, 이메일 포워딩이 포함된다.</figcaption>
-</figure>
+## 개발도 모르는데 어떻게 만들었나
 
-## 연결은 세 단계, 막힌 곳은 두 곳
+솔직히 나도 서버 설정이나 코딩은 전혀 모른다. 예전 같았으면 블로그 하나 만들려고 며칠을 검색하다가 중간에 포기했을 것이다.
 
-도메인을 사고 나면 남은 일은 Cloudflare DNS와 GitHub Pages에 같은 주소를 적어 주는 것뿐이다.
+이번에는 AI 에이전트와 같이 했다. 내가 원하는 디자인 느낌과 카테고리, 글의 방향을 말로 설명하면 AI가 필요한 파일과 화면을 짜 주고, 내가 직접 확인한 뒤 고치는 식이었다. 중간에 주소 연결이 꼬여서 화면이 안 뜨는 일도 몇 번 있었는데, 그때마다 어디가 문제인지 찾아서 풀어 줬다.
 
-1. **Cloudflare DNS**: 뿌리 주소와 `www`가 GitHub Pages를 가리키도록 레코드를 넣는다.
-2. **CNAME 파일**: `public/CNAME`에 `richtozero.com`을 적어 두면 빌드 결과에 함께 포함된다.
-3. **GitHub Pages 설정**: Settings의 Pages에서 Custom domain에 `richtozero.com`을 넣고 저장한다. 확인되면 Enforce HTTPS를 켠다.
+도메인을 결제한 순간부터 실제 주소로 안전하게 열리는(주소창에 자물쇠 표시가 뜨는) 화면을 보기까지 걸린 시간은 딱 38분이었다. 예전에 워드프레스 테마 하나 만지다 반나절을 날렸던 걸 생각하면, 솔직히 좀 허탈할 정도로 시대가 달라졌다.
 
-말로 하면 세 줄이지만, 실제로 두 번 막혔다.
+## 10년 유목민 생활의 진짜 결론
 
-### 함정 1. Cloudflare 프록시는 꺼야 한다
+6번 넘게 이사해 보고 나서야 알았다. 문제는 플랫폼이 아니라, 내가 재미를 잃지 않으면서 오래 쌓을 수 있는 구조였다.
 
-Proxy status가 켜져 있으면 주황 구름이 된다. Cloudflare가 내 트래픽을 중계하는 모드다. 이 상태로는 GitHub Pages가 도메인을 확인하기도, 무료 SSL 인증서를 발급받기도 어렵다. GitHub 쪽에서는 주소의 주인이 Cloudflare로 보이기 때문이다. 레코드마다 프록시를 끈 **DNS only, 회색 구름**으로 둬야 한다.
+이제는 스레드와 네이버 블로그는 물론, 앞으로 키워 나갈 X와 인스타까지 여러 채널을 입구로 두고, 진짜 긴 이야기와 자산이 모이는 본진은 연 1.5만 원짜리 내 땅 richtozero.com에 세웠다. 짧은 글은 각 채널의 문법에 맞게 나누고, 검색으로 들어오든 SNS로 들어오든 결국 같은 본진으로 모이게 만든 셈이다.
 
-<figure class="shot">
-  <img
-    src={href('/images/cloudflare-dns-record.webp')}
-    alt="Cloudflare DNS 레코드 추가 화면. Type A, Name @, IPv4 address 185.199.108.153, Proxy status는 꺼진 DNS only."
-    width="945"
-    height="1540"
-    loading="lazy"
-    decoding="async"
-  />
-  <figcaption>A 레코드 추가 화면. Proxy status가 꺼진 회색 구름, DNS only 상태여야 한다.</figcaption>
-</figure>
+AI가 건물을 세우는 일은 훨씬 쉬워졌다. 이제 플랫폼을 탓할 핑계도 없다. 10년 유목민 생활은 여기서 끝내고, 매달 1,200원 남짓으로 마련한 이 공간에 내가 직접 겪고 고민한 흔적들을 천천히 쌓아 가려 한다.
 
-### 함정 2. DNS 확인이 떴는데 HTTPS가 안 켜질 때
-
-DNS를 넣고 저장했더니 Check DNS successful은 금방 떴고 `http://richtozero.com`도 바로 열렸다. 그런데 Enforce HTTPS에는 체크가 안 되고, 인증서를 발급하고 있다는 안내만 30분 가까이 그대로였다.
-
-대기열이 밀린 경우다. Custom domain 칸 옆의 **Remove**를 누르고 같은 주소를 다시 입력해 **Save**하면 발급 요청이 새로 시작된다. 실제로 1~2분 뒤에 Enforce HTTPS를 켤 수 있었다. 주소 앞에 `www.`를 붙여도 루트 주소로 자동 연결된다.
-
-<figure class="shot">
-  <img
-    src={href('/images/github-pages-https.webp')}
-    alt="GitHub Pages Custom domain 설정 화면. richtozero.com, DNS check successful, Enforce HTTPS 체크 완료."
-    width="945"
-    height="906"
-    loading="lazy"
-    decoding="async"
-  />
-  <figcaption>Custom domain에 richtozero.com을 넣고, DNS check successful과 Enforce HTTPS 체크까지 끝난 화면.</figcaption>
-</figure>
-
-## 결과: 나간 돈은 연 1.5만 원뿐
-
-지금 https://richtozero.com/ 은 자물쇠가 붙은 HTTPS로 열린다. 연 1.5만 원이 전부이고 다른 고정비는 없다. 글을 고칠 때마다 직접 빌드해 올리는 번거로움은 남지만, 주소도 글도 코드도 내 손에 남는다. 이 블로그를 왜 시작했는지는 <a href={href('/posts/05-die-with-zero-to-rich-to-zero/')}>5호 글</a>에 따로 적었다.
-
-<Callout tone="sage" label="실전 메모">
-
-- 도메인은 첫 해 가격보다 갱신 가격을 먼저 본다.
-- Cloudflare DNS에서는 프록시를 끄고 DNS only로 둔다.
-- HTTPS가 늦으면 Custom domain을 Remove로 지웠다가 다시 저장한다.
-
-</Callout>
+(직접 따라 해 보고 싶은 분들을 위한 세부 화면 설정과 AI 작업 순서는 나중에 별도 자료로 깔끔하게 정리해 두려 한다.)
