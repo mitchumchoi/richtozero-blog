@@ -18,9 +18,13 @@ JOBS = [
     ("banner-greenhouse.png", "banner-greenhouse.webp", 1280, 83),
     ("charlie-chamsutgama.png", "charlie-chamsutgama.webp", 1280, 83),
     ("charlie-laptop.png", "charlie-laptop.webp", 1280, 85),
+    # 삶과 생각 대표·글 5호 대표. 최신 원본: downloads/post5-hero-blackhair.png
+    # (2027-01-02 여자아이 흑발·하늘색 계열 리컬러 교체본, 736x994)
     ("charlie-bridge.png", "charlie-bridge.webp", 0, 85),
     ("richie-moneyplant.png", "richie-moneyplant.webp", 0, 85),
     ("richie-umbrella.png", "richie-umbrella.webp", 0, 84),
+    # 여행과 공간 대표. 최신 원본: downloads/clean-08-shadow-blackhair.png
+    # (2027-01-02 흑발·하늘색 리컬러 교체, 832x1248)
     ("travel-shadow.png", "travel-shadow.webp", 0, 85),
     ("cloudflare-checkout.jpg", "cloudflare-checkout.webp", 0, 88),
     ("cloudflare-dns-record.jpg", "cloudflare-dns-record.webp", 0, 88),
