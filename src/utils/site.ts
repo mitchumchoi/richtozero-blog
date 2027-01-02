@@ -58,8 +58,8 @@ export const CATEGORIES: Record<
     kicker: '가 본 곳, 머문 곳',
     description:
       '아내와 다녀온 근교 나들이와 해외 여행, 동네의 좋은 곳, 머무는 공간의 기억을 기록합니다.',
-    heroImage: '/images/richie-umbrella.webp',
-    heroAlt: '돈이 쏟아지는 하늘 아래 우산을 든 찰리 캐릭터',
+    heroImage: '/images/travel-shadow.webp',
+    heroAlt: '노란 배경 위를 나란히 걷는 소년 소녀와 발밑에 드리운 달러 기호($) 그림자',
   },
   ai: {
     key: 'ai',
@@ -86,6 +86,7 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   '/images/charlie-laptop.webp': { width: 1280, height: 720 },
   '/images/richie-moneyplant.webp': { width: 600, height: 900 },
   '/images/richie-umbrella.webp': { width: 672, height: 1452 },
+  '/images/travel-shadow.webp': { width: 832, height: 1248 },
   '/images/cloudflare-checkout.webp': { width: 945, height: 916 },
   '/images/cloudflare-dns-record.webp': { width: 945, height: 1540 },
   '/images/github-pages-https.webp': { width: 945, height: 906 },

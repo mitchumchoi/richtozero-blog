@@ -134,7 +134,8 @@ import CoveredCallHedgeCalculator from '../../components/CoveredCallHedgeCalcula
 | `charlie-laptop.webp` | AI와 실험 대표 삽화, 글 4호 대표 이미지 | 1280×720 |
 | `charlie-bridge.webp` | 삶과 생각 대표 삽화, 글 5호 대표 이미지 | 736×994 |
 | `richie-moneyplant.webp` | 돈과 투자 대표 삽화, 글 1호 대표 이미지 | 600×900 |
-| `richie-umbrella.webp` | 여행과 공간·About 삽화, 글 3호 대표 이미지 | 672×1452 |
+| `richie-umbrella.webp` | About 삽화 | 672×1452 |
+| `travel-shadow.webp` | 여행과 공간 대표 삽화 | 832×1248 |
 | `cloudflare-checkout.webp` | 글 4호 본문 스크린샷(Cloudflare 주문 요약) | 945×916 |
 | `cloudflare-dns-record.webp` | 글 4호 본문 스크린샷(DNS 레코드, DNS only) | 945×1540 |
 | `github-pages-https.webp` | 글 4호 본문 스크린샷(GitHub Pages HTTPS 완료) | 945×906 |

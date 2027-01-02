@@ -21,6 +21,7 @@ JOBS = [
     ("charlie-bridge.png", "charlie-bridge.webp", 0, 85),
     ("richie-moneyplant.png", "richie-moneyplant.webp", 0, 85),
     ("richie-umbrella.png", "richie-umbrella.webp", 0, 84),
+    ("travel-shadow.png", "travel-shadow.webp", 0, 85),
     ("cloudflare-checkout.jpg", "cloudflare-checkout.webp", 0, 88),
     ("cloudflare-dns-record.jpg", "cloudflare-dns-record.webp", 0, 88),
     ("github-pages-https.jpg", "github-pages-https.webp", 0, 88),
