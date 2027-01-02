@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://richtozero.com/sitemap-index.xml
