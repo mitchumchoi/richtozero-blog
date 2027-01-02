@@ -97,6 +97,62 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 
       <div class="post-layout">
         <div class="post-content">
+          {
+            toc.length > 1 && (
+              <details class="toc-collapse">
+                <summary class="toc-collapse__summary">
+                  <span class="toc-collapse__label">
+                    <svg
+                      class="toc-collapse__icon"
+                      viewBox="0 0 20 20"
+                      width="16"
+                      height="16"
+                      aria-hidden="true">
+                      <path
+                        d="M3 5h14M3 10h14M3 15h9"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    이 글의 목차
+                  </span>
+                  <span class="toc-collapse__toggle">
+                    <span class="toc-collapse__word toc-collapse__word--open">보기</span>
+                    <span class="toc-collapse__word toc-collapse__word--close">접기</span>
+                    <svg
+                      class="toc-collapse__chevron"
+                      viewBox="0 0 20 20"
+                      width="16"
+                      height="16"
+                      aria-hidden="true">
+                      <path
+                        d="M5 8l5 5 5-5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </summary>
+                <nav class="toc-collapse__nav" aria-label="이 글의 목차">
+                  <ul class="toc-list">
+                    {toc.map((heading) => (
+                      <li class:list={['toc-item', heading.depth === 3 && 'toc-item--sub']}>
+                        <a class="toc-link" href={`#${heading.slug}`}>
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </details>
+            )
+          }
+
           <div class="prose">
             <Content />
           </div>

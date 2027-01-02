@@ -1462,6 +1462,101 @@ input {
   color: var(--accent);
 }
 
+/* Mobile collapsible TOC (top of the article). Hidden on desktop, where the
+   sticky sidebar card (.toc-card) carries the same list. */
+.toc-collapse {
+  display: none;
+}
+
+.toc-collapse__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toc-collapse__summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-collapse__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 850;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.toc-collapse__icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.toc-collapse__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.toc-collapse__word--close {
+  display: none;
+}
+
+.toc-collapse[open] .toc-collapse__word--open {
+  display: none;
+}
+
+.toc-collapse[open] .toc-collapse__word--close {
+  display: inline;
+}
+
+.toc-collapse__chevron {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.toc-collapse[open] .toc-collapse__chevron {
+  transform: rotate(180deg);
+}
+
+.toc-collapse__nav {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.toc-collapse .toc-list {
+  gap: 2px;
+}
+
+.toc-collapse .toc-item--sub {
+  padding-left: 14px;
+}
+
+.toc-collapse .toc-link {
+  padding: 5px 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.toc-collapse .toc-link:hover {
+  color: var(--accent);
+}
+
 .author-card {
   display: flex;
   flex-direction: column;
@@ -3053,8 +3148,18 @@ input {
     align-items: start;
   }
 
-  .toc-card {
-    grid-column: 1 / -1;
+  .toc-collapse {
+    display: block;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .post-aside .toc-card {
+    display: none;
   }
 }
 
