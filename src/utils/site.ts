@@ -74,7 +74,8 @@ export const CATEGORIES: Record<
   },
 };
 
-export const CATEGORY_KEYS = Object.keys(CATEGORIES) as CategoryKey[];
+/** 사이트 헤더·네비게이션·목록에 노출하는 카테고리 순서. */
+export const CATEGORY_KEYS: CategoryKey[] = ['life', 'money', 'travel', 'ai'];
 
 /** `public/images/`에 있는 WebP 이미지의 실제 픽셀 크기(CLS 방지용 width/height). */
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
